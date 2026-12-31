@@ -73,6 +73,18 @@ Goal: per-line (ideally per-word) timings for karaoke-style display.
 - [x] docs: tools/lyric-timing/README.md written (models, how they
       work, links)
 
+## 2b. Animated planet sprite sheets - research + integrate
+
+Original prompt: "if you can find any animated sprite sheets for
+planets that would be good as well"
+
+OpenGameArt has several CC0 animated planet sprite sheets
+(e.g. rotating planets by "ParityError"/rawdanitsu-style packs).
+Scope: replace or augment the static 256px textures - rotate in the
+list rows / detail disc / karaoke planet display. Pick a pack whose
+style matches the generated discs, or generate rotation frames in
+the Pillow pipeline. NC-compatible licenses only (CC0/CC-BY fine).
+
 ## 3. Narration about the planets - ready to integrate, needs scope pick
 
 Best find: LibriVox "Stories of Starland" by Mary Proctor
