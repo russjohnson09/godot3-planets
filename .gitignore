@@ -37,3 +37,6 @@ godot/planets_godot3/tools/tts/*.onnx
 godot/planets_godot3/tools/tts/*.onnx.json
 godot/planets_godot3/tools/tts/saturn_test.*
 godot/planets_godot3/tools/tts/planets_dump.json
+godot/planets_godot3/tools/tts/voices-v1.0.bin
+godot/planets_godot3/tools/tts/kokoro_test_*
+godot/planets_godot3/assets/audio/kokoro_test_*

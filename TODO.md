@@ -121,10 +121,12 @@ tap/long-press instead.
       ducks Music like the songs do; button hides if a clip is
       missing. On Android "hover" = tap.
 - [ ] Optional: quiz question clips (same pipeline, more text)
-- [ ] Kokoro engine evaluation - Original prompt: "try kokoro"
+- [x] Kokoro engine evaluation - Original prompt: "try kokoro"
       (asked after comparing piper voices). Kokoro-82M (Apache-2.0)
-      is the higher-quality local option; wire it into build_clips.py
-      as an alternative engine so voices can be A/B'd.
+      wired into build_clips.py as TTS_ENGINE=kokoro (54 voices,
+      KOKORO_VOICE, default af_heart); Dockerfile.tts carries both
+      engines. PENDING USER PICK: listen to the clips and choose
+      piper vs kokoro + voice before committing regen output.
 - [ ] Alternative if clips need dynamic text later: godot-tts
       GDNative plugin (MIT) wrapping platform TTS
 

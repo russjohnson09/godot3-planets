@@ -20,13 +20,25 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 GODOT_DIR = HERE.parents[1]
 OUT_DIR = GODOT_DIR / "assets" / "audio" / "tts"
-PIPER = HERE / "piper_bin" / "piper" / "piper.exe"
-VOICE = HERE / "en_US-lessac-medium.onnx"
-# The `godot` on PATH is a .cmd shim Python cannot exec; GODOT3
-# names the real binary (same convention as test.sh).
+# Tool paths come from env vars (set by Dockerfile.tts) with
+# Windows-local defaults. The `godot` on PATH is a .cmd shim Python
+# cannot exec; GODOT3 names the real binary (same as test.sh).
 GODOT = os.environ.get(
     "GODOT3",
     r"C:\Godot_v3.6-stable_win64.exe\Godot_v3.6-stable_win64.exe")
+PIPER = os.environ.get(
+    "PIPER", str(HERE / "piper_bin" / "piper" / "piper.exe"))
+VOICE = os.environ.get(
+    "TTS_VOICE", str(HERE / "en_US-lessac-medium.onnx"))
+
+# Engine select: "piper" (binary + onnx voice) or "kokoro"
+# (kokoro-onnx python package + Kokoro-82M model, higher quality).
+ENGINE = os.environ.get("TTS_ENGINE", "piper")
+KOKORO_MODEL = os.environ.get(
+    "KOKORO_MODEL", str(HERE / "kokoro-v1.0.onnx"))
+KOKORO_VOICES = os.environ.get(
+    "KOKORO_VOICES", str(HERE / "voices-v1.0.bin"))
+KOKORO_VOICE = os.environ.get("KOKORO_VOICE", "af_heart")
 
 # TTS-only respellings for words the voice mispronounces. Applied to
 # the composed spoken text only - data/planets.gd and the on-screen
@@ -64,6 +76,30 @@ def spoken_text(planet):
     return text
 
 
+def synthesize_piper(text, wav):
+    subprocess.run(
+        [PIPER, "-m", VOICE, "-f", str(wav)],
+        input=text, text=True, check=True)
+
+
+def make_synthesize():
+    if ENGINE == "piper":
+        return synthesize_piper
+    if ENGINE == "kokoro":
+        # Imported lazily so piper-only runs need no extra packages.
+        from kokoro_onnx import Kokoro
+        import soundfile as sf
+        kokoro = Kokoro(KOKORO_MODEL, KOKORO_VOICES)
+
+        def synthesize_kokoro(text, wav):
+            samples, rate = kokoro.create(
+                text, voice=KOKORO_VOICE, speed=1.0, lang="en-us")
+            sf.write(str(wav), samples, rate)
+
+        return synthesize_kokoro
+    raise SystemExit(f"unknown TTS_ENGINE {ENGINE!r} (piper|kokoro)")
+
+
 def main():
     dump = subprocess.run(
         [GODOT, "--path", str(GODOT_DIR),
@@ -71,14 +107,13 @@ def main():
          "--audio-driver", "Dummy"],
         capture_output=True, text=True, check=True).stdout
     planets = json.loads(dump.strip().splitlines()[-1])
+    synthesize = make_synthesize()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for planet in planets:
         text = spoken_text(planet)
         wav = OUT_DIR / f"{planet['id']}.wav"
         ogg = OUT_DIR / f"{planet['id']}.ogg"
-        subprocess.run(
-            [str(PIPER), "-m", str(VOICE), "-f", str(wav)],
-            input=text, text=True, check=True)
+        synthesize(text, wav)
         subprocess.run(
             ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav),
              "-c:a", "libvorbis", "-q:a", "4", str(ogg)], check=True)
