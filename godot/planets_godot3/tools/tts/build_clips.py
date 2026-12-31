@@ -13,6 +13,7 @@ Run: python tools/tts/build_clips.py   (from godot/planets_godot3)
 """
 import json
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -27,6 +28,14 @@ GODOT = os.environ.get(
     "GODOT3",
     r"C:\Godot_v3.6-stable_win64.exe\Godot_v3.6-stable_win64.exe")
 
+# TTS-only respellings for words the voice mispronounces. Applied to
+# the composed spoken text only - data/planets.gd and the on-screen
+# text keep the real spelling.
+PRONUNCIATIONS = [
+    # "hot enough to melt lead" (venus) - piper reads it "leed"
+    (re.compile(r"\blead\b"), "led"),
+]
+
 ORDINALS = {
     1: "first", 2: "second", 3: "third", 4: "fourth",
     5: "fifth", 6: "sixth", 7: "seventh", 8: "eighth",
@@ -40,7 +49,7 @@ def spoken_text(planet):
     }.get(planet["moons"], f"It has {planet['moons']} moons.")
     # " - " is a written dash; for speech it becomes a pause.
     fact = planet["fact"].replace(" - ", ". ")
-    return (
+    text = (
         f"{planet['name']}, {planet['tagline']}. "
         f"{planet['description']} "
         f"{planet['name']} is the {ORDINALS[planet['order']]} planet "
@@ -50,6 +59,9 @@ def spoken_text(planet):
         f"A year lasts {planet['year_label']}. "
         f"{moons} Did you know? {fact}"
     )
+    for pattern, replacement in PRONUNCIATIONS:
+        text = pattern.sub(replacement, text)
+    return text
 
 
 def main():
