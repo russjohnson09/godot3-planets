@@ -43,11 +43,15 @@ KOKORO_VOICE = os.environ.get("KOKORO_VOICE", "jf_nezumi")
 # Optional post-FX on the rendered wav, applied in the ffmpeg stage
 # (TTS_FX=name selects, "none" disables).
 FX_CHAINS = {
-    # Telephone line: 300-3400Hz band-pass, 8kHz, gentle compand.
+    # Telephone line: 300-3400Hz band-pass, 8kHz, gentle compand,
+    # dynaudnorm to level out dips across the clip, loudnorm for a
+    # consistent absolute loudness (-14 LUFS speech target).
     "phone_soft": (
         "highpass=f=300,lowpass=f=3400,aresample=8000,"
         "compand=attacks=0.5:decays=1:"
-        "points=-80/-80|-50/-30|-25/-18|0/-8:soft-knee=12"),
+        "points=-80/-80|-50/-30|-25/-18|0/-8:soft-knee=12,"
+        "dynaudnorm=f=75:g=31:p=0.9,"
+        "loudnorm=I=-14:LRA=7:TP=-1.5"),
 }
 TTS_FX = os.environ.get("TTS_FX", "phone_soft")
 
