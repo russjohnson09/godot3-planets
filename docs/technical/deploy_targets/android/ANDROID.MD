@@ -1,8 +1,40 @@
 # Android as the primary deploy target
 
-Primary target: **Android phones/tablets**, portrait. Adapted from
+Primary target: **Android phones**, portrait. Adapted from
 `godot3-solitaire`'s pipeline; this project has no GDNative library,
 so no NDK or Rust toolchain is involved in the export.
+
+## Reference device
+
+**Moto G Stylus 5G (2024)** - the same reference phone godot3-solitaire
+targets (its "boston" device-tree geometry), held **portrait** here:
+
+| Property | Value |
+|---|---|
+| Panel | 2400x1080 (20:9) -> **portrait canvas 1080x2400** |
+| Camera cutout | punch-hole, ~105px deep at the **top** edge in portrait (`config_mainBuiltInDisplayCutout` is a 100x105px region) |
+| Gesture bar | ~60px at the **bottom** edge (24dp at 2.5 density) |
+| Portrait safe insets | `0,105,0,60` = left, top, right, bottom |
+
+This device size is the ONLY screenshot baseline target
+(`screenshots/phone/`): the capture runs at the full 1080x2400
+canvas with `PLANETS_SAFE_INSETS=0,105,0,60` so baselines cover the
+real system-UI zones.
+
+### Previewing the device on desktop (Windows/Linux)
+
+```bash
+./scripts/run-at-size.sh phone      # 1080x2400 canvas at 0.5x = 540x1200 window
+./scripts/run-at-size.sh phone --insets 0,105,0,60   # override insets
+./scripts/run-at-size.sh 540x960                     # arbitrary canvas, 1:1
+```
+
+`PLANETS_WINDOW=phone` makes `main.gd` render at the real canvas
+size scaled to the window (fonts/layout are pixel-faithful, not just
+ratio-faithful) and applies the preset insets; `PLANETS_SCALE` /
+`PLANETS_SAFE_INSETS` override either half. On real Android,
+`OS.get_window_safe_area()` supplies the insets directly -
+`main.gd`'s `_apply_safe_area` maps them to canvas units.
 
 ## What the project already does for Android
 

@@ -1,7 +1,7 @@
 extends SceneTree
-## Headless test for the screen manager: main.tscn shows the planet
-## list, navigates to a detail screen and the quiz, and Back returns
-## to the list.
+## Headless test for the screen manager: main.tscn starts on the
+## menu, plays/stops the planet song, and navigates through the
+## dormant list / detail / quiz screens and back to the menu.
 ## Run:
 ##   godot3 --path godot/planets_godot3 \
 ##     -s res://tests/test_main_launcher.gd --audio-driver Dummy
@@ -33,8 +33,58 @@ func _run() -> void:
 	for i in range(5):
 		yield(self, "idle_frame")
 
+	_check(main.current_screen_name() == "Menu",
+		"starts on Menu (got %s)" % main.current_screen_name())
+	var music = main.get_node_or_null("Music")
+	_check(music != null and music.stream != null,
+		"background music player has a stream")
+	var song = main.get_node_or_null(
+		"Margin/ScreenHost/Menu/SongPlayer")
+	_check(song != null and song.stream != null,
+		"planet song player has a stream")
+	var song_button = main.get_node_or_null(
+		"Margin/ScreenHost/Menu/Margin/VBox/SongButton")
+	if song_button != null:
+		song_button.emit_signal("pressed")
+		_check(song != null and song.playing,
+			"song plays on button press")
+		_check(music != null and music.stream_paused,
+			"background music pauses while song plays")
+		song_button.emit_signal("pressed")
+		_check(song != null and not song.playing,
+			"song stops on second press")
+		_check(music != null and not music.stream_paused,
+			"background music resumes")
+
+	var menu_screen = main.get_node_or_null("Margin/ScreenHost/Menu")
+	var line_current = main.get_node_or_null(
+		"Margin/ScreenHost/Menu/Margin/VBox/Lyrics/LineCurrent")
+	var line_next = main.get_node_or_null(
+		"Margin/ScreenHost/Menu/Margin/VBox/Lyrics/LineNext")
+	_check(menu_screen != null and menu_screen._lines.size() == 29,
+		"song lyrics load (29 timed lines)")
+	if menu_screen != null and line_current != null:
+		menu_screen._update_lyrics(50.0)
+		_check(line_current.text == "Mercury's closest to the sun",
+			"lyric line shown for t=50 (got '%s')" % line_current.text)
+		_check(
+			line_next.text == "Then Venus, then the Earth we're living on",
+			"next lyric previewed for t=50 (got '%s')" % line_next.text)
+		menu_screen._update_lyrics(0.5)
+		_check(line_current.text == "" and
+			line_next.text == "Around and around the sun we go",
+			"intro shows first line as up next (got '%s')" % line_next.text)
+		menu_screen._update_lyrics(-1.0)
+		_check(line_current.text == "" and line_next.text == "",
+			"lyrics clear when stopped")
+
+	# The planet list is dormant (nothing links to it yet) but must
+	# stay functional.
+	main.show_list()
+	for i in range(3):
+		yield(self, "idle_frame")
 	_check(main.current_screen_name() == "PlanetList",
-		"starts on PlanetList (got %s)" % main.current_screen_name())
+		"planet list shown")
 	var rows = main.get_node_or_null(
 		"Margin/ScreenHost/PlanetList/Margin/VBox/Scroll/Rows"
 	)
@@ -78,11 +128,11 @@ func _run() -> void:
 				labeled = false
 		_check(labeled, "every answer button has a label")
 
-	main.show_list()
+	main.show_menu()
 	for i in range(3):
 		yield(self, "idle_frame")
-	_check(main.current_screen_name() == "PlanetList",
-		"back to PlanetList")
+	_check(main.current_screen_name() == "Menu",
+		"back to Menu")
 
 	if failures == 0:
 		print("ok - all launcher checks passed")

@@ -1,0 +1,128 @@
+# TODO
+
+Audio additions + visual-diff pipeline for Planet Learner. Working
+file - remove when done. Provenance for every third-party asset goes
+in docs/assets/used/ASSETS.MD (AGENTS.md rule).
+
+## 0. Non-commercial licensing - DONE
+
+- [x] LICENSE added: PolyForm Noncommercial 1.0.0 + Required Notice
+      (Copyright 2026 russjohnson09)
+- [x] README.md: NON-COMMERCIAL banner at the very top + License
+      section
+- [x] AGENTS.md: assets must permit non-commercial bundling;
+      docs/assets/used/ASSETS.MD: same policy + NC-only flagging
+
+## 1. Background music: Holst "Neptune, the Mystic" - DONE
+
+USAF Heritage of America Band recording (1998) - public domain.
+~5.3 MB (5,503,051 B imported .oggstr).
+
+- [x] assets/audio/holst_neptune.ogg + .import (loop=true)
+- [x] "Music" AudioStreamPlayer in main.tscn (Music bus, autoplay,
+      -12 dB) + default_bus_layout.tres
+- [x] launcher test checks + provenance docs
+
+## 2. Children's planet song - DONE (unblocked by NC license)
+
+Two Nancy Stewart songs bundled (both "free for non-profit use"):
+
+- [x] TITLE SONG: "In Our Solar System" (2006) - names all eight
+      planets + a Pluto-reclassification verse. mp3 -> ogg
+      (1.62 MB, 2:04), .import loop=false. Wired to the Menu home
+      screen's SongPlayer - "Play the Planet Song" button.
+- [x] "Hi Ho, To Space We Go" (2019) stays bundled (1.18 MB ogg,
+      loop=false) - still wired to the dormant planet_list screen's
+      song button.
+- [x] song_state_changed signal -> main.gd pauses Music while a song
+      plays; _swap always restores
+- [x] launcher test: stream + play/stop + music pause/resume checks
+- [x] provenance: assets/audio/README.md + ASSETS.MD
+
+## 2b. Timestamped lyrics - IN PROGRESS (tooling in tools/lyric-timing/)
+
+Goal: per-line (ideally per-word) timings for karaoke-style display.
+
+- [x] Forced alignment via aeneas + espeak-ng: set up under uv
+      (Python 3.11 venv, numpy<2 + setuptools<60 + AENEAS_WITH_*=False;
+      bin/espeak.exe shim + ESPEAK_DATA_PATH). RAN but the sync map
+      is broken: the recording's real structure (alternating chorus)
+      differs from the published lyric sheet -> tail lines collapsed.
+- [x] ASR backup: faster-whisper installed (py3.13 user env); PyAV>=19
+      broke its decoder -> bypassed via ffmpeg f32le decode + numpy.
+      `base` model transcribed the song cleanly: 15 segments,
+      word-level times -> in_our_solar_system.whisper.json.
+- [x] Lyrics-assisted transcription tested (README has details):
+      initial_prompt fixed the one mishearing but merged segments +
+      hallucinated on the instrumental tail; vad_filter broke sung
+      audio entirely. Plan: use the UNPROMPTED run's timings, snap
+      text to canonical lyrics post-hoc.
+- [x] Curated shipped lyrics file: build_lyrics.py maps canonical
+      sung lines onto the UNPROMPTED whisper word timings ->
+      assets/audio/in_our_solar_system.lyrics.json (29 lines, word
+      times kept; "fought" -> "thought" corrected)
+- [x] Karaoke display on Menu: Lyrics VBox (current line bold-40,
+      next line dimmed-18); menu.gd _process drives it from
+      SongPlayer.get_playback_position; dedupe key covers both
+      labels; clears on stop
+- [x] Capture shot 02-menu-song.png seeks the player to 50s for a
+      real mid-song lyric frame
+- [ ] Same treatment for hi_ho_to_space_we_go.ogg (optional)
+- [ ] Optional: word-level highlighting (per-word times are already
+      in the shipped JSON) or aeneas cross-validation pass
+- [x] docs: tools/lyric-timing/README.md written (models, how they
+      work, links)
+
+## 3. Narration about the planets - ready to integrate, needs scope pick
+
+Best find: LibriVox "Stories of Starland" by Mary Proctor
+(archive.org/details/storiesofstarland_1808_librivox) - written FOR
+children, public domain recordings. Ogg Vorbis per chapter:
+
+- ch02 "The Family of Giant Sun" (11:28, 6.1 MB) - planets overview
+- ch04 "The Planet Mars and the Baby Planets" (11:11, 6.2 MB)
+- ch05 "The Story of Jupiter and His Moons" (14:14, 8.2 MB)
+- ch06 "The Giant Planets" (8:47, 4.8 MB)
+
+Not 1:1 per planet - pick: one overview clip on the list screen, or
+rework detail screens to play the matching chapter where coverage
+exists. Wikimedia Spoken Wikipedia (CC BY-SA) is the alternative but
+English coverage is incomplete (only Uranus).
+
+## 4. Screenshot pipeline (ported from godot3-solitaire) - DONE locally
+
+- [x] tools/capture_screenshots.tscn + .gd - 6 shots: menu, list,
+      Saturn detail, seeded quiz, answered state, result panel
+- [x] tools/image_diff.gd (tolerant pixel diff; `:=` stripped per
+      house rules)
+- [x] screenshots/.gdignore; screenshots/local/ gitignored
+- [x] scripts/capture-screenshots.sh + capture-screenshots-docker.sh
+- [x] Dockerfile.visual + .github/workflows/visual.yml (no Rust)
+- [x] export_presets.cfg excludes tools/ + screenshots/
+- [x] Single target = reference phone, portrait: Moto G Stylus 5G
+      (2024), real canvas 1080x2400 + PLANETS_SAFE_INSETS=0,105,0,60
+      (camera cutout top ~105px, gesture bar bottom ~60px). Window
+      runs at PLANETS_SCREENSHOT_SCALE=0.5 (540x1200) since no
+      monitor is 2400px tall; viewport stretch keeps PNGs at full
+      1080x2400. Verified --local: all 6 real PNGs.
+- [x] Device preview on desktop: PLANETS_WINDOW=phone /
+      scripts/run-at-size.sh + PLANETS_SAFE_INSETS env override in
+      main.gd (ported from solitaire's KLONDIKE_* mechanism)
+- [x] Docs: ANDROID.MD "Reference device" section, AGENTS.md,
+      README.md
+- [ ] Generate committed baselines: needs Docker
+      (scripts/capture-screenshots-docker.sh) or the
+      update-snapshots workflow_dispatch - native GPU output is not
+      byte-stable
+- [ ] capture_screenshots.gd should exercise the new SongButton
+      state (shot of the list while the song plays) - optional
+
+## Layout bugs FOUND by the screenshots (unfixed, confirmed at real canvas)
+
+- planet_detail: fact values clipped at the right edge - the Content
+  VBox is wider than the 1080px viewport
+  (screenshots/local/phone/03-planet-detail.png)
+- planet_list TopBar: "Take the Quiz" button clipped at the right
+  edge (screenshots/local/phone/02-planet-list.png)
+- version footer ("v1.0...") clipped at the bottom-right corner on
+  both screens

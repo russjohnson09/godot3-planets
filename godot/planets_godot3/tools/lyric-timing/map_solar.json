@@ -1,0 +1,124 @@
+{
+ "fragments": [
+  {
+   "begin": "0.000",
+   "children": [],
+   "end": "12.000",
+   "id": "f000001",
+   "language": "eng",
+   "lines": [
+    "Around and around the sun we go"
+   ]
+  },
+  {
+   "begin": "12.000",
+   "children": [],
+   "end": "19.800",
+   "id": "f000002",
+   "language": "eng",
+   "lines": [
+    "Eight planets goin' round the sun"
+   ]
+  },
+  {
+   "begin": "19.800",
+   "children": [],
+   "end": "25.120",
+   "id": "f000003",
+   "language": "eng",
+   "lines": [
+    "Just count to eight and then you're done"
+   ]
+  },
+  {
+   "begin": "25.120",
+   "children": [],
+   "end": "32.440",
+   "id": "f000004",
+   "language": "eng",
+   "lines": [
+    "Count 4 plus 4 or 6 plus 2, it's an easy thing to do"
+   ]
+  },
+  {
+   "begin": "32.440",
+   "children": [],
+   "end": "40.160",
+   "id": "f000005",
+   "language": "eng",
+   "lines": [
+    "Mercury's closest to the sun"
+   ]
+  },
+  {
+   "begin": "40.160",
+   "children": [],
+   "end": "46.600",
+   "id": "f000006",
+   "language": "eng",
+   "lines": [
+    "Then Venus, then the Earth we're livin' on"
+   ]
+  },
+  {
+   "begin": "46.600",
+   "children": [],
+   "end": "104.040",
+   "id": "f000007",
+   "language": "eng",
+   "lines": [
+    "Then Mars and Jupiter, Saturn, Uranus,"
+   ]
+  },
+  {
+   "begin": "104.040",
+   "children": [],
+   "end": "117.360",
+   "id": "f000008",
+   "language": "eng",
+   "lines": [
+    "Neptune's the very last one"
+   ]
+  },
+  {
+   "begin": "117.360",
+   "children": [],
+   "end": "123.520",
+   "id": "f000009",
+   "language": "eng",
+   "lines": [
+    "We all thought until recently"
+   ]
+  },
+  {
+   "begin": "123.520",
+   "children": [],
+   "end": "123.520",
+   "id": "f000010",
+   "language": "eng",
+   "lines": [
+    "That Pluto was a planet too"
+   ]
+  },
+  {
+   "begin": "123.520",
+   "children": [],
+   "end": "123.520",
+   "id": "f000011",
+   "language": "eng",
+   "lines": [
+    "Now scientists say its just too small"
+   ]
+  },
+  {
+   "begin": "123.520",
+   "children": [],
+   "end": "123.560",
+   "id": "f000012",
+   "language": "eng",
+   "lines": [
+    "And its gravity will not do"
+   ]
+  }
+ ]
+}

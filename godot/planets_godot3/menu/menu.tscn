@@ -1,0 +1,68 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://menu/menu.gd" type="Script" id=1]
+[ext_resource path="res://fonts/lato_bold_40.tres" type="DynamicFont" id=2]
+[ext_resource path="res://fonts/lato_regular_18.tres" type="DynamicFont" id=3]
+[ext_resource path="res://assets/audio/in_our_solar_system.ogg" type="AudioStream" id=4]
+
+[node name="Menu" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 1 )
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 20
+margin_top = 16
+margin_right = 20
+margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+custom_constants/separation = 12
+
+[node name="TopSpacer" type="Control" parent="Margin/VBox"]
+size_flags_vertical = 3
+
+[node name="Title" type="Label" parent="Margin/VBox"]
+custom_fonts/font = ExtResource( 2 )
+size_flags_horizontal = 3
+align = 1
+text = "Planet Learner"
+
+[node name="SongButton" type="Button" parent="Margin/VBox"]
+text = "Play the Planet Song"
+
+[node name="Lyrics" type="VBoxContainer" parent="Margin/VBox"]
+rect_min_size = Vector2( 0, 110 )
+custom_constants/separation = 4
+
+[node name="LineCurrent" type="Label" parent="Margin/VBox/Lyrics"]
+custom_fonts/font = ExtResource( 2 )
+size_flags_horizontal = 3
+align = 1
+autowrap = true
+
+[node name="LineNext" type="Label" parent="Margin/VBox/Lyrics"]
+custom_fonts/font = ExtResource( 3 )
+custom_colors/font_color = Color( 0.6, 0.6, 0.65, 1 )
+size_flags_horizontal = 3
+align = 1
+autowrap = true
+
+[node name="BottomSpacer" type="Control" parent="Margin/VBox"]
+size_flags_vertical = 3
+
+[node name="Footer" type="HBoxContainer" parent="Margin/VBox"]
+
+[node name="Version" type="Label" parent="Margin/VBox/Footer"]
+custom_fonts/font = ExtResource( 3 )
+custom_colors/font_color = Color( 0.5, 0.5, 0.55, 1 )
+size_flags_horizontal = 3
+align = 2
+text = "v"
+
+[node name="SongPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 4 )
+bus = "Music"
+volume_db = -6.0

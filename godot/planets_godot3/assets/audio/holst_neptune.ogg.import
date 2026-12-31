@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/holst_neptune.ogg-a1ddec1b8636ad18ee3558e1accd8713.oggstr"
+
+[deps]
+
+source_file="res://assets/audio/holst_neptune.ogg"
+dest_files=[ "res://.import/holst_neptune.ogg-a1ddec1b8636ad18ee3558e1accd8713.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

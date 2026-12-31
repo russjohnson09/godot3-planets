@@ -18,5 +18,15 @@ target
 keystores/
 godot/planets_godot3/dist/
 
+# Disposable local captures (capture-screenshots.sh --local): previews
+# are not byte-stable on a native host - never commit them.
+godot/planets_godot3/screenshots/local/
+
 # Local agent/CI watch logs - visibility only, never commit
 logs/
+
+# Lyric-timing dev tooling artifacts
+godot/planets_godot3/tools/lyric-timing/.venv/
+godot/planets_godot3/tools/lyric-timing/bin/
+godot/planets_godot3/tools/lyric-timing/*.raw
+godot/planets_godot3/tools/lyric-timing/rms.*
