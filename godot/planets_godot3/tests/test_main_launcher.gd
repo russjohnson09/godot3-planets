@@ -203,6 +203,24 @@ func _run() -> void:
 	)
 	_check(facts != null and facts.get_child_count() == 6,
 		"detail shows 6 fact rows")
+	# "Listen" plays the planet's pregenerated narration clip and
+	# ducks the ambient music, same as the songs.
+	var narrator = main.get_node_or_null(
+		"Margin/ScreenHost/PlanetDetail/Narrator")
+	var listen_button = main.get_node_or_null(
+		"Margin/ScreenHost/PlanetDetail/Margin/VBox/TopBar/ListenButton")
+	_check(narrator != null and narrator.stream != null
+		and not narrator.stream.loop,
+		"detail has a non-looping narration clip")
+	if listen_button != null:
+		listen_button.emit_signal("pressed")
+		_check(narrator.playing, "listen plays the narration")
+		_check(music != null and music.stream_paused,
+			"background music pauses while narrating")
+		listen_button.emit_signal("pressed")
+		_check(not narrator.playing, "second press stops the narration")
+		_check(music != null and not music.stream_paused,
+			"background music resumes")
 
 	main.show_quiz()
 	for i in range(3):

@@ -108,15 +108,23 @@ static - facts, did-you-knows, quiz bank) and bundle oggs; no
 runtime TTS engine. On Android there is no hover - trigger on
 tap/long-press instead.
 
-- [ ] Tooling: Piper (rhasspy/piper, MIT, local ONNX neural TTS)
-      in tools/tts/ - pick a warm kid-friendly voice model
-- [ ] Pregenerate clips: planet names + descriptions + fact rows +
-      did-you-knows (+ quiz questions if scope allows)
-- [ ] Wire playback on tap of the text (detail/list screens)
+- [x] Tooling: Piper (rhasspy/piper, MIT, local ONNX neural TTS)
+      in tools/tts/ - Windows binary + en_US-lessac-medium voice
+      (~100MB, gitignored like other downloaded tools; README has
+      the download steps). RTF ~0.06 - full regen in seconds
+- [x] Pregenerate clips: dump_planets.gd dumps planets.gd to JSON
+      (single source of truth); build_clips.py renders each planet's
+      spoken profile -> assets/audio/tts/<id>.ogg (8 clips, ~26s
+      each, loop=false sidecars)
+- [x] Wire playback: "Listen" button on planet_detail plays the
+      clip via a Narrator AudioStreamPlayer; narration_state_changed
+      ducks Music like the songs do; button hides if a clip is
+      missing. On Android "hover" = tap.
+- [ ] Optional: quiz question clips (same pipeline, more text)
 - [ ] Alternative if clips need dynamic text later: godot-tts
       GDNative plugin (MIT) wrapping platform TTS
 
-## 2b. Animated planet sprite sheets - research + integrate
+## 2e. Animated planet sprite sheets - research + integrate
 
 Original prompt: "if you can find any animated sprite sheets for
 planets that would be good as well"

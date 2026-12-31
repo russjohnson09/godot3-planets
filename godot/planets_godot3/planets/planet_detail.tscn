@@ -32,6 +32,9 @@ custom_fonts/font = ExtResource( 2 )
 align = 1
 text = "Mercury"
 
+[node name="ListenButton" type="Button" parent="Margin/VBox/TopBar"]
+text = "Listen"
+
 [node name="Scroll" type="ScrollContainer" parent="Margin/VBox"]
 size_flags_vertical = 3
 
@@ -70,3 +73,6 @@ custom_fonts/font = ExtResource( 4 )
 custom_colors/font_color = Color( 0.95, 0.85, 0.5, 1 )
 autowrap = true
 text = "Did you know?"
+
+[node name="Narrator" type="AudioStreamPlayer" parent="."]
+bus = "Music"

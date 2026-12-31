@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/uranus.ogg-24ae1452fae51e949aa965f9dfc50e68.oggstr"
+
+[deps]
+
+source_file="res://assets/audio/tts/uranus.ogg"
+dest_files=[ "res://.import/uranus.ogg-24ae1452fae51e949aa965f9dfc50e68.oggstr" ]
+
+[params]
+
+loop=false
+loop_offset=0

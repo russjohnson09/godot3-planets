@@ -71,6 +71,7 @@ func show_detail(index: int) -> void:
 	_swap(screen)
 	screen.setup(Planets.get_planet(index))
 	screen.connect("back_requested", self, "show_list")
+	screen.connect("narration_state_changed", self, "_on_song_state_changed")
 
 
 func show_quiz() -> void:

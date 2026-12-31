@@ -30,3 +30,10 @@ godot/planets_godot3/tools/lyric-timing/.venv/
 godot/planets_godot3/tools/lyric-timing/bin/
 godot/planets_godot3/tools/lyric-timing/*.raw
 godot/planets_godot3/tools/lyric-timing/rms.*
+# tools/tts: downloaded piper binary + voice model (rerun via the
+# download steps in tools/tts/README.md)
+godot/planets_godot3/tools/tts/piper_bin/
+godot/planets_godot3/tools/tts/*.onnx
+godot/planets_godot3/tools/tts/*.onnx.json
+godot/planets_godot3/tools/tts/saturn_test.*
+godot/planets_godot3/tools/tts/planets_dump.json
