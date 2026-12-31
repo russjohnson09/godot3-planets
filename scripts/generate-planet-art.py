@@ -2,7 +2,10 @@
 """Regenerate every planet texture and app icon (Pillow only).
 
 Planet textures land in godot/planets_godot3/assets/planets/<id>.png
-(256x256 RGBA, transparent outside the disc). App icons land in
+(256x256 RGBA, transparent outside the disc); the sun and pluto
+discs for the karaoke display land there too (EXTRA_BODIES - not
+part of the eight-planet data set). The portrait app backdrop lands
+in assets/backgrounds/space.png (1080x2400). App icons land in
 godot/planets_godot3/assets/icons/:
 
     app_icon_512.png        master tile (flat square)
@@ -23,6 +26,7 @@ from PIL import Image, ImageDraw, ImageFilter
 ROOT = Path(__file__).resolve().parent.parent
 PLANET_DIR = ROOT / "godot" / "planets_godot3" / "assets" / "planets"
 ICON_DIR = ROOT / "godot" / "planets_godot3" / "assets" / "icons"
+BG_DIR = ROOT / "godot" / "planets_godot3" / "assets" / "backgrounds"
 
 SIZE = 256
 CENTER = SIZE / 2
@@ -215,6 +219,60 @@ def planet_neptune(rng):
     return shade(img, CENTER, CENTER, r)
 
 
+def body_sun(_rng):
+    # Radiant disc with a soft corona - no hemisphere shading
+    # (it is the light source).
+    img = new_canvas()
+    r = 84
+    glow = Image.new("L", (SIZE, SIZE), 0)
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse([CENTER - 118, CENTER - 118, CENTER + 118, CENTER + 118],
+               fill=140)
+    glow = glow.filter(ImageFilter.GaussianBlur(26))
+    img.paste(Image.new("RGBA", img.size, (255, 140, 30, 255)),
+              (0, 0), glow)
+    d = ImageDraw.Draw(img)
+    disc(d, CENTER, CENTER, r, (255, 196, 66, 255))
+    blotches(d, CENTER, CENTER, r, _rng, 10, (255, 150, 40), 90, 8, 22)
+    disc(d, CENTER - 8, CENTER - 10, int(r * 0.62), (255, 226, 140, 235))
+    img = img.filter(ImageFilter.GaussianBlur(1.5))
+    # Re-apply the corona: the blur pass softened it.
+    img.paste(Image.new("RGBA", img.size, (255, 120, 20, 255)),
+              (0, 0), glow.point(lambda v: int(v * 0.5)))
+    d = ImageDraw.Draw(img)
+    d.ellipse([CENTER - r, CENTER - r, CENTER + r, CENTER + r],
+              outline=(255, 230, 150, 200), width=3)
+    return img
+
+
+def body_pluto(rng):
+    # Cream/tan dwarf planet with the pale heart (Tombaugh Regio)
+    # and the dark equatorial band (Cthulhu Macula).
+    img = new_canvas()
+    d = ImageDraw.Draw(img)
+    r = 72
+    disc(d, CENTER, CENTER, r, (196, 171, 138, 255))
+    bands(d, CENTER, CENTER - r * 0.55, int(r * 0.55),
+          [(150, 112, 82, 255), (168, 128, 95, 255)], rng, wobble=8)
+    blotches(d, CENTER, CENTER, r, rng, 10, (160, 130, 100), 80, 5, 14)
+    # The heart: two overlapping pale lobes, lower-left of center.
+    d.ellipse([CENTER - 42, CENTER - 6, CENTER - 2, CENTER + 40],
+              fill=(236, 222, 198, 235))
+    d.ellipse([CENTER - 18, CENTER - 10, CENTER + 30, CENTER + 36],
+              fill=(232, 216, 190, 225))
+    img = img.filter(ImageFilter.GaussianBlur(2))
+    img = clip_to_disc(img, CENTER, CENTER, r)
+    return shade(img, CENTER, CENTER, r)
+
+
+# Extra bodies shown by the karaoke display - not part of the
+# eight-planet data set, so they live outside PLANETS.
+EXTRA_BODIES = {
+    "sun": body_sun,
+    "pluto": body_pluto,
+}
+
+
 PLANETS = {
     "mercury": planet_mercury,
     "venus": planet_venus,
@@ -235,6 +293,44 @@ def starfield(size, rng, stars=120):
         s = rng.uniform(0.6, 2.2)
         a = rng.randint(90, 230)
         d.ellipse([x - s, y - s, x + s, y + s], fill=(255, 255, 255, a))
+    return img
+
+
+BG_SIZE = (1080, 2400)
+
+
+def space_background(rng):
+    """Portrait app backdrop: deep-navy starfield + faint nebula
+    washes. Deliberately dark and low-contrast - every screen's text
+    has to stay readable on top of it."""
+    w, h = BG_SIZE
+    img = Image.new("RGBA", (w, h), (8, 10, 26, 255))
+    # Nebula washes: radial blobs painted at 1/8 scale and upscaled -
+    # the bicubic stretch is a cheap soft gradient.
+    small = Image.new("RGBA", (w // 8, h // 8), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(small)
+    for _ in range(6):
+        x = rng.uniform(0, w // 8)
+        y = rng.uniform(0, h // 8)
+        r = rng.uniform(w // 24, w // 8)
+        col = rng.choice([(64, 80, 160), (110, 60, 140), (36, 110, 130)])
+        sd.ellipse([x - r, y - r, x + r, y + r], fill=col + (24,))
+    small = small.filter(ImageFilter.GaussianBlur(w // 40))
+    img = Image.alpha_composite(img, small.resize((w, h), Image.BICUBIC))
+    d = ImageDraw.Draw(img)
+    for _ in range(700):
+        x, y = rng.uniform(0, w), rng.uniform(0, h)
+        s = rng.uniform(0.5, 2.0)
+        a = rng.randint(60, 190)
+        d.ellipse([x - s, y - s, x + s, y + s], fill=(255, 255, 255, a))
+    # A sparse set of brighter stars with cross glints.
+    for _ in range(60):
+        x, y = rng.uniform(0, w), rng.uniform(0, h)
+        s = rng.uniform(1.6, 3.2)
+        d.ellipse([x - s, y - s, x + s, y + s], fill=(255, 255, 255, 230))
+        g = s * 3.5
+        d.line([x - g, y, x + g, y], fill=(255, 255, 255, 70), width=1)
+        d.line([x, y - g, x, y + g], fill=(255, 255, 255, 70), width=1)
     return img
 
 
@@ -273,6 +369,14 @@ def main():
         path = PLANET_DIR / f"{name}.png"
         img.save(path)
         print(f"wrote {path.relative_to(ROOT)}")
+    for name, fn in EXTRA_BODIES.items():
+        img = fn(rng)
+        path = PLANET_DIR / f"{name}.png"
+        img.save(path)
+        print(f"wrote {path.relative_to(ROOT)}")
+    BG_DIR.mkdir(parents=True, exist_ok=True)
+    space_background(rng).save(BG_DIR / "space.png")
+    print(f"wrote {(BG_DIR / 'space.png').relative_to(ROOT)}")
     make_icons(rng)
     for p in sorted(ICON_DIR.glob("*.png")):
         print(f"wrote {p.relative_to(ROOT)}")

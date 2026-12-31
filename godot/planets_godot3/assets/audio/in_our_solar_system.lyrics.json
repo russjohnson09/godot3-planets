@@ -1,0 +1,1049 @@
+{
+ "song": "in_our_solar_system.ogg",
+ "duration": 123.5853125,
+ "lines": [
+  {
+   "start": 7.06,
+   "end": 10.36,
+   "text": "Around and around the sun we go",
+   "words": [
+    {
+     "w": "Around",
+     "start": 7.06,
+     "end": 7.96
+    },
+    {
+     "w": "and",
+     "start": 7.96,
+     "end": 8.32
+    },
+    {
+     "w": "around",
+     "start": 8.32,
+     "end": 8.76
+    },
+    {
+     "w": "the",
+     "start": 8.76,
+     "end": 9.12
+    },
+    {
+     "w": "sun",
+     "start": 9.12,
+     "end": 9.44
+    },
+    {
+     "w": "we",
+     "start": 9.44,
+     "end": 9.86
+    },
+    {
+     "w": "go",
+     "start": 9.86,
+     "end": 10.36
+    }
+   ]
+  },
+  {
+   "start": 10.36,
+   "end": 13.08,
+   "text": "In our solar system",
+   "words": [
+    {
+     "w": "In",
+     "start": 10.36,
+     "end": 11.48
+    },
+    {
+     "w": "our",
+     "start": 11.48,
+     "end": 11.66
+    },
+    {
+     "w": "solar",
+     "start": 11.66,
+     "end": 12.2
+    },
+    {
+     "w": "system",
+     "start": 12.2,
+     "end": 13.08
+    }
+   ]
+  },
+  {
+   "start": 14.0,
+   "end": 17.08,
+   "text": "Around and around the sun we go",
+   "words": [
+    {
+     "w": "Around",
+     "start": 14.0,
+     "end": 14.62
+    },
+    {
+     "w": "and",
+     "start": 14.62,
+     "end": 14.98
+    },
+    {
+     "w": "around",
+     "start": 14.98,
+     "end": 15.48
+    },
+    {
+     "w": "the",
+     "start": 15.48,
+     "end": 15.78
+    },
+    {
+     "w": "sun",
+     "start": 15.78,
+     "end": 16.14
+    },
+    {
+     "w": "we",
+     "start": 16.14,
+     "end": 16.56
+    },
+    {
+     "w": "go",
+     "start": 16.56,
+     "end": 17.08
+    }
+   ]
+  },
+  {
+   "start": 17.08,
+   "end": 20.7,
+   "text": "In our solar system",
+   "words": [
+    {
+     "w": "In",
+     "start": 17.08,
+     "end": 18.2
+    },
+    {
+     "w": "our",
+     "start": 18.2,
+     "end": 18.44
+    },
+    {
+     "w": "solar",
+     "start": 18.44,
+     "end": 18.98
+    },
+    {
+     "w": "system",
+     "start": 18.98,
+     "end": 20.7
+    }
+   ]
+  },
+  {
+   "start": 20.7,
+   "end": 23.8,
+   "text": "Eight planets going round the sun",
+   "words": [
+    {
+     "w": "Eight",
+     "start": 20.7,
+     "end": 21.46
+    },
+    {
+     "w": "planets",
+     "start": 21.46,
+     "end": 22.3
+    },
+    {
+     "w": "going",
+     "start": 22.3,
+     "end": 22.7
+    },
+    {
+     "w": "round",
+     "start": 22.7,
+     "end": 23.16
+    },
+    {
+     "w": "the",
+     "start": 23.16,
+     "end": 23.46
+    },
+    {
+     "w": "sun",
+     "start": 23.46,
+     "end": 23.8
+    }
+   ]
+  },
+  {
+   "start": 23.8,
+   "end": 27.26,
+   "text": "Just count to eight and then you're done",
+   "words": [
+    {
+     "w": "Just",
+     "start": 23.8,
+     "end": 24.36
+    },
+    {
+     "w": "count",
+     "start": 24.36,
+     "end": 24.82
+    },
+    {
+     "w": "to",
+     "start": 24.82,
+     "end": 25.14
+    },
+    {
+     "w": "eight",
+     "start": 25.14,
+     "end": 25.5
+    },
+    {
+     "w": "and",
+     "start": 25.5,
+     "end": 25.92
+    },
+    {
+     "w": "then",
+     "start": 25.92,
+     "end": 26.24
+    },
+    {
+     "w": "you're",
+     "start": 26.24,
+     "end": 26.8
+    },
+    {
+     "w": "done",
+     "start": 26.8,
+     "end": 27.26
+    }
+   ]
+  },
+  {
+   "start": 27.26,
+   "end": 30.56,
+   "text": "Count four plus four or six plus two",
+   "words": [
+    {
+     "w": "Count",
+     "start": 27.26,
+     "end": 27.78
+    },
+    {
+     "w": "four",
+     "start": 27.78,
+     "end": 28.2
+    },
+    {
+     "w": "plus",
+     "start": 28.2,
+     "end": 28.7
+    },
+    {
+     "w": "four",
+     "start": 28.7,
+     "end": 29.04
+    },
+    {
+     "w": "or",
+     "start": 29.04,
+     "end": 29.36
+    },
+    {
+     "w": "six",
+     "start": 29.36,
+     "end": 29.7
+    },
+    {
+     "w": "plus",
+     "start": 29.7,
+     "end": 30.16
+    },
+    {
+     "w": "two",
+     "start": 30.16,
+     "end": 30.56
+    }
+   ]
+  },
+  {
+   "start": 30.56,
+   "end": 34.18,
+   "text": "It's an easy thing to do",
+   "words": [
+    {
+     "w": "It's",
+     "start": 30.56,
+     "end": 31.18
+    },
+    {
+     "w": "an",
+     "start": 31.18,
+     "end": 31.32
+    },
+    {
+     "w": "easy",
+     "start": 31.32,
+     "end": 31.76
+    },
+    {
+     "w": "thing",
+     "start": 31.76,
+     "end": 32.28
+    },
+    {
+     "w": "to",
+     "start": 32.28,
+     "end": 32.8
+    },
+    {
+     "w": "do",
+     "start": 32.8,
+     "end": 34.18
+    }
+   ]
+  },
+  {
+   "start": 34.18,
+   "end": 37.48,
+   "text": "Around and around the sun we go",
+   "words": [
+    {
+     "w": "Around",
+     "start": 34.18,
+     "end": 34.98
+    },
+    {
+     "w": "and",
+     "start": 34.98,
+     "end": 35.32
+    },
+    {
+     "w": "around",
+     "start": 35.32,
+     "end": 35.82
+    },
+    {
+     "w": "the",
+     "start": 35.82,
+     "end": 36.12
+    },
+    {
+     "w": "sun",
+     "start": 36.12,
+     "end": 36.46
+    },
+    {
+     "w": "we",
+     "start": 36.46,
+     "end": 36.88
+    },
+    {
+     "w": "go",
+     "start": 36.88,
+     "end": 37.48
+    }
+   ]
+  },
+  {
+   "start": 37.48,
+   "end": 40.22,
+   "text": "In our solar system",
+   "words": [
+    {
+     "w": "In",
+     "start": 37.48,
+     "end": 38.56
+    },
+    {
+     "w": "our",
+     "start": 38.56,
+     "end": 38.76
+    },
+    {
+     "w": "solar",
+     "start": 38.76,
+     "end": 39.3
+    },
+    {
+     "w": "system",
+     "start": 39.3,
+     "end": 40.22
+    }
+   ]
+  },
+  {
+   "start": 41.26,
+   "end": 44.26,
+   "text": "Around and around the sun we go",
+   "words": [
+    {
+     "w": "Around",
+     "start": 41.26,
+     "end": 41.72
+    },
+    {
+     "w": "and",
+     "start": 41.72,
+     "end": 42.08
+    },
+    {
+     "w": "around",
+     "start": 42.08,
+     "end": 42.58
+    },
+    {
+     "w": "the",
+     "start": 42.58,
+     "end": 42.88
+    },
+    {
+     "w": "sun",
+     "start": 42.88,
+     "end": 43.22
+    },
+    {
+     "w": "we",
+     "start": 43.22,
+     "end": 43.64
+    },
+    {
+     "w": "go",
+     "start": 43.64,
+     "end": 44.26
+    }
+   ]
+  },
+  {
+   "start": 44.26,
+   "end": 47.72,
+   "text": "In our solar system",
+   "words": [
+    {
+     "w": "In",
+     "start": 44.26,
+     "end": 45.12
+    },
+    {
+     "w": "our",
+     "start": 45.12,
+     "end": 45.4
+    },
+    {
+     "w": "solar",
+     "start": 45.4,
+     "end": 46.04
+    },
+    {
+     "w": "system",
+     "start": 46.04,
+     "end": 47.72
+    }
+   ]
+  },
+  {
+   "start": 48.26,
+   "end": 50.92,
+   "text": "Mercury's closest to the sun",
+   "words": [
+    {
+     "w": "Mercury's",
+     "start": 48.26,
+     "end": 49.16
+    },
+    {
+     "w": "closest",
+     "start": 49.16,
+     "end": 49.46
+    },
+    {
+     "w": "to",
+     "start": 49.46,
+     "end": 50.0
+    },
+    {
+     "w": "the",
+     "start": 50.0,
+     "end": 50.36
+    },
+    {
+     "w": "sun",
+     "start": 50.36,
+     "end": 50.92
+    }
+   ]
+  },
+  {
+   "start": 50.92,
+   "end": 54.32,
+   "text": "Then Venus, then the Earth we're living on",
+   "words": [
+    {
+     "w": "Then",
+     "start": 50.92,
+     "end": 51.28
+    },
+    {
+     "w": "Venus",
+     "start": 51.28,
+     "end": 51.94
+    },
+    {
+     "w": "then",
+     "start": 51.94,
+     "end": 52.24
+    },
+    {
+     "w": "the",
+     "start": 52.24,
+     "end": 52.52
+    },
+    {
+     "w": "Earth",
+     "start": 52.52,
+     "end": 52.72
+    },
+    {
+     "w": "we're",
+     "start": 52.72,
+     "end": 53.24
+    },
+    {
+     "w": "living",
+     "start": 53.24,
+     "end": 53.68
+    },
+    {
+     "w": "on",
+     "start": 53.68,
+     "end": 54.32
+    }
+   ]
+  },
+  {
+   "start": 54.32,
+   "end": 58.04,
+   "text": "Then Mars and Jupiter, Saturn, Uranus",
+   "words": [
+    {
+     "w": "Then",
+     "start": 54.32,
+     "end": 54.82
+    },
+    {
+     "w": "Mars",
+     "start": 54.82,
+     "end": 55.32
+    },
+    {
+     "w": "and",
+     "start": 55.32,
+     "end": 55.68
+    },
+    {
+     "w": "Jupiter,",
+     "start": 55.68,
+     "end": 56.18
+    },
+    {
+     "w": "Saturn,",
+     "start": 56.64,
+     "end": 57.06
+    },
+    {
+     "w": "Uranus",
+     "start": 57.66,
+     "end": 58.04
+    }
+   ]
+  },
+  {
+   "start": 58.04,
+   "end": 61.12,
+   "text": "Neptune's the very last one",
+   "words": [
+    {
+     "w": "Neptune's",
+     "start": 58.04,
+     "end": 59.12
+    },
+    {
+     "w": "the",
+     "start": 59.12,
+     "end": 59.24
+    },
+    {
+     "w": "very",
+     "start": 59.24,
+     "end": 59.52
+    },
+    {
+     "w": "last",
+     "start": 59.52,
+     "end": 59.96
+    },
+    {
+     "w": "one",
+     "start": 59.96,
+     "end": 61.12
+    }
+   ]
+  },
+  {
+   "start": 61.12,
+   "end": 64.52,
+   "text": "Around and around the sun we go",
+   "words": [
+    {
+     "w": "Around",
+     "start": 61.12,
+     "end": 61.94
+    },
+    {
+     "w": "and",
+     "start": 61.94,
+     "end": 62.36
+    },
+    {
+     "w": "around",
+     "start": 62.36,
+     "end": 62.88
+    },
+    {
+     "w": "the",
+     "start": 62.88,
+     "end": 63.18
+    },
+    {
+     "w": "sun",
+     "start": 63.18,
+     "end": 63.52
+    },
+    {
+     "w": "we",
+     "start": 63.52,
+     "end": 63.94
+    },
+    {
+     "w": "go",
+     "start": 63.94,
+     "end": 64.52
+    }
+   ]
+  },
+  {
+   "start": 64.52,
+   "end": 67.24,
+   "text": "In our solar system",
+   "words": [
+    {
+     "w": "In",
+     "start": 64.52,
+     "end": 65.6
+    },
+    {
+     "w": "our",
+     "start": 65.6,
+     "end": 65.8
+    },
+    {
+     "w": "solar",
+     "start": 65.8,
+     "end": 66.38
+    },
+    {
+     "w": "system",
+     "start": 66.38,
+     "end": 67.24
+    }
+   ]
+  },
+  {
+   "start": 68.28,
+   "end": 71.3,
+   "text": "Around and around the sun we go",
+   "words": [
+    {
+     "w": "Around",
+     "start": 68.28,
+     "end": 68.78
+    },
+    {
+     "w": "and",
+     "start": 68.78,
+     "end": 69.16
+    },
+    {
+     "w": "around",
+     "start": 69.16,
+     "end": 69.68
+    },
+    {
+     "w": "the",
+     "start": 69.68,
+     "end": 70.0
+    },
+    {
+     "w": "sun",
+     "start": 70.0,
+     "end": 70.32
+    },
+    {
+     "w": "we",
+     "start": 70.32,
+     "end": 70.74
+    },
+    {
+     "w": "go",
+     "start": 70.74,
+     "end": 71.3
+    }
+   ]
+  },
+  {
+   "start": 71.3,
+   "end": 74.68,
+   "text": "In our solar system",
+   "words": [
+    {
+     "w": "In",
+     "start": 71.3,
+     "end": 72.38
+    },
+    {
+     "w": "our",
+     "start": 72.38,
+     "end": 72.6
+    },
+    {
+     "w": "solar",
+     "start": 72.6,
+     "end": 73.12
+    },
+    {
+     "w": "system",
+     "start": 73.12,
+     "end": 74.68
+    }
+   ]
+  },
+  {
+   "start": 75.04,
+   "end": 77.48,
+   "text": "We all thought until recently",
+   "words": [
+    {
+     "w": "We",
+     "start": 75.04,
+     "end": 75.54
+    },
+    {
+     "w": "all",
+     "start": 75.54,
+     "end": 75.82
+    },
+    {
+     "w": "thought",
+     "start": 75.82,
+     "end": 76.3
+    },
+    {
+     "w": "until",
+     "start": 76.3,
+     "end": 76.8
+    },
+    {
+     "w": "recently",
+     "start": 76.8,
+     "end": 77.48
+    }
+   ]
+  },
+  {
+   "start": 77.48,
+   "end": 81.02,
+   "text": "That Pluto was a planet too",
+   "words": [
+    {
+     "w": "That",
+     "start": 77.48,
+     "end": 78.36
+    },
+    {
+     "w": "Pluto",
+     "start": 78.36,
+     "end": 78.9
+    },
+    {
+     "w": "was",
+     "start": 78.9,
+     "end": 79.36
+    },
+    {
+     "w": "a",
+     "start": 79.36,
+     "end": 79.48
+    },
+    {
+     "w": "planet",
+     "start": 79.48,
+     "end": 79.88
+    },
+    {
+     "w": "too",
+     "start": 79.88,
+     "end": 81.02
+    }
+   ]
+  },
+  {
+   "start": 81.02,
+   "end": 84.74,
+   "text": "Now scientists say it's just too small",
+   "words": [
+    {
+     "w": "Now",
+     "start": 81.02,
+     "end": 81.82
+    },
+    {
+     "w": "scientists",
+     "start": 81.82,
+     "end": 82.58
+    },
+    {
+     "w": "say",
+     "start": 82.58,
+     "end": 83.14
+    },
+    {
+     "w": "it's",
+     "start": 83.14,
+     "end": 83.58
+    },
+    {
+     "w": "just",
+     "start": 83.58,
+     "end": 83.84
+    },
+    {
+     "w": "too",
+     "start": 83.84,
+     "end": 84.24
+    },
+    {
+     "w": "small",
+     "start": 84.24,
+     "end": 84.74
+    }
+   ]
+  },
+  {
+   "start": 84.74,
+   "end": 87.66,
+   "text": "And its gravity will not do",
+   "words": [
+    {
+     "w": "And",
+     "start": 84.74,
+     "end": 85.26
+    },
+    {
+     "w": "its",
+     "start": 85.26,
+     "end": 85.46
+    },
+    {
+     "w": "gravity",
+     "start": 85.46,
+     "end": 85.98
+    },
+    {
+     "w": "will",
+     "start": 85.98,
+     "end": 86.52
+    },
+    {
+     "w": "not",
+     "start": 86.52,
+     "end": 86.84
+    },
+    {
+     "w": "do",
+     "start": 86.84,
+     "end": 87.66
+    }
+   ]
+  },
+  {
+   "start": 87.66,
+   "end": 91.58,
+   "text": "Around and around the sun we go",
+   "words": [
+    {
+     "w": "Around",
+     "start": 87.66,
+     "end": 89.12
+    },
+    {
+     "w": "and",
+     "start": 89.12,
+     "end": 89.52
+    },
+    {
+     "w": "around",
+     "start": 89.52,
+     "end": 89.98
+    },
+    {
+     "w": "the",
+     "start": 89.98,
+     "end": 90.28
+    },
+    {
+     "w": "sun",
+     "start": 90.28,
+     "end": 90.64
+    },
+    {
+     "w": "we",
+     "start": 90.64,
+     "end": 91.04
+    },
+    {
+     "w": "go",
+     "start": 91.04,
+     "end": 91.58
+    }
+   ]
+  },
+  {
+   "start": 91.58,
+   "end": 94.32,
+   "text": "In our solar system",
+   "words": [
+    {
+     "w": "In",
+     "start": 91.58,
+     "end": 92.72
+    },
+    {
+     "w": "our",
+     "start": 92.72,
+     "end": 92.92
+    },
+    {
+     "w": "solar",
+     "start": 92.92,
+     "end": 93.48
+    },
+    {
+     "w": "system",
+     "start": 93.48,
+     "end": 94.32
+    }
+   ]
+  },
+  {
+   "start": 95.02,
+   "end": 98.36,
+   "text": "Around and around the sun we go",
+   "words": [
+    {
+     "w": "Around",
+     "start": 95.02,
+     "end": 95.84
+    },
+    {
+     "w": "and",
+     "start": 95.84,
+     "end": 96.22
+    },
+    {
+     "w": "around",
+     "start": 96.22,
+     "end": 96.7
+    },
+    {
+     "w": "the",
+     "start": 96.7,
+     "end": 97.04
+    },
+    {
+     "w": "sun",
+     "start": 97.04,
+     "end": 97.36
+    },
+    {
+     "w": "we",
+     "start": 97.36,
+     "end": 97.76
+    },
+    {
+     "w": "go",
+     "start": 97.76,
+     "end": 98.36
+    }
+   ]
+  },
+  {
+   "start": 98.36,
+   "end": 101.08,
+   "text": "In our solar system",
+   "words": [
+    {
+     "w": "In",
+     "start": 98.36,
+     "end": 99.44
+    },
+    {
+     "w": "our",
+     "start": 99.44,
+     "end": 99.62
+    },
+    {
+     "w": "solar",
+     "start": 99.62,
+     "end": 100.16
+    },
+    {
+     "w": "system",
+     "start": 100.16,
+     "end": 101.08
+    }
+   ]
+  },
+  {
+   "start": 101.08,
+   "end": 107.82,
+   "text": "In our solar system",
+   "words": [
+    {
+     "w": "In",
+     "start": 101.08,
+     "end": 102.8
+    },
+    {
+     "w": "our",
+     "start": 102.8,
+     "end": 102.98
+    },
+    {
+     "w": "solar",
+     "start": 102.98,
+     "end": 103.52
+    },
+    {
+     "w": "system",
+     "start": 103.52,
+     "end": 107.82
+    }
+   ]
+  }
+ ]
+}

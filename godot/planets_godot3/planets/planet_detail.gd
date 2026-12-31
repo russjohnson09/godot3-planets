@@ -1,15 +1,22 @@
 extends Control
 ## Detail screen for one planet: big disc, fact list, description and
-## a "did you know" panel. main.gd calls setup() after instancing.
+## a "did you know" panel. "Listen" plays the planet's pregenerated
+## narration clip (tools/tts/, assets/audio/tts/<id>.ogg). main.gd
+## calls setup() after instancing.
 
 signal back_requested
+signal narration_state_changed(playing)
 
 const Planets = preload("res://data/planets.gd")
 const FactRow = preload("res://planets/fact_row.tscn")
 
+onready var _listen_button = $Margin/VBox/TopBar/ListenButton
+
 
 func _ready() -> void:
 	$Margin/VBox/TopBar/BackButton.connect("pressed", self, "_on_back_pressed")
+	_listen_button.connect("pressed", self, "_on_listen_pressed")
+	$Narrator.connect("finished", self, "_on_narration_finished")
 
 
 func setup(planet: Dictionary) -> void:
@@ -27,6 +34,30 @@ func setup(planet: Dictionary) -> void:
 	$Margin/VBox/Scroll/Content/Description.text = planet["description"]
 	$Margin/VBox/Scroll/Content/FactPanel/FactMargin/Fact.text = \
 		"Did you know? " + planet["fact"]
+	var clip_path = "res://assets/audio/tts/%s.ogg" % planet["id"]
+	if ResourceLoader.exists(clip_path):
+		$Narrator.stream = load(clip_path)
+	else:
+		_listen_button.hide()
+
+
+func _on_listen_pressed() -> void:
+	if $Narrator.playing:
+		_stop_narration()
+	else:
+		$Narrator.play()
+		_listen_button.text = "Stop"
+		emit_signal("narration_state_changed", true)
+
+
+func _on_narration_finished() -> void:
+	_stop_narration()
+
+
+func _stop_narration() -> void:
+	$Narrator.stop()
+	_listen_button.text = "Listen"
+	emit_signal("narration_state_changed", false)
 
 
 func _add_fact(facts: VBoxContainer, key: String, value: String) -> void:

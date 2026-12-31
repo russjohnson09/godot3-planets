@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/neptune.ogg-5e8b9a424cb2d07a8a0bf44347d6b7a6.oggstr"
+
+[deps]
+
+source_file="res://assets/audio/tts/neptune.ogg"
+dest_files=[ "res://.import/neptune.ogg-5e8b9a424cb2d07a8a0bf44347d6b7a6.oggstr" ]
+
+[params]
+
+loop=false
+loop_offset=0

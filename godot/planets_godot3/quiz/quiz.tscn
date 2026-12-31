@@ -15,8 +15,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 margin_left = 20
 margin_top = 16
-margin_right = 20
-margin_bottom = 16
+margin_right = -20
+margin_bottom = -16
 
 [node name="VBox" type="VBoxContainer" parent="Margin"]
 custom_constants/separation = 14

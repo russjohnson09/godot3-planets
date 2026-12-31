@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/starland_05.ogg-972dd652e9d926b65097b53e4d0b491d.oggstr"
+
+[deps]
+
+source_file="res://assets/audio/narration/starland_05.ogg"
+dest_files=[ "res://.import/starland_05.ogg-972dd652e9d926b65097b53e4d0b491d.oggstr" ]
+
+[params]
+
+loop=false
+loop_offset=0

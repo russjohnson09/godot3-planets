@@ -4,9 +4,12 @@ extends Control
 
 signal planet_selected(index)
 signal quiz_requested
+signal song_state_changed(playing)
+signal back_requested
 
 const Planets = preload("res://data/planets.gd")
 const PlanetRow = preload("res://planets/planet_row.tscn")
+const Version = preload("res://data/version.gd")
 
 
 func _ready() -> void:
@@ -17,7 +20,10 @@ func _ready() -> void:
 		row.connect("pressed", self, "_on_row_pressed", [i])
 		rows.add_child(row)
 	$Margin/VBox/TopBar/QuizButton.connect("pressed", self, "_on_quiz_pressed")
-	$Margin/VBox/Footer.text = _version_text()
+	$Margin/VBox/TopBar/BackButton.connect("pressed", self, "_on_back_pressed")
+	$Margin/VBox/Footer/SongButton.connect("pressed", self, "_on_song_pressed")
+	$SongPlayer.connect("finished", self, "_on_song_finished")
+	$Margin/VBox/Footer/Version.text = Version.text()
 
 
 func _on_row_pressed(index: int) -> void:
@@ -28,21 +34,24 @@ func _on_quiz_pressed() -> void:
 	emit_signal("quiz_requested")
 
 
-func _version_text() -> String:
-	var version = _read_text_file("res://version.txt", "dev")
-	var release_date = _read_text_file("res://release_date.txt", "dev")
-	if release_date == "dev":
-		return "v%s" % version
-	return "v%s (%s)" % [version, release_date]
+func _on_back_pressed() -> void:
+	emit_signal("back_requested")
 
 
-func _read_text_file(path: String, fallback: String) -> String:
-	var file = File.new()
-	if not file.file_exists(path):
-		return fallback
-	file.open(path, File.READ)
-	var text = file.get_as_text().strip_edges()
-	file.close()
-	if text.empty():
-		return fallback
-	return text
+func _on_song_pressed() -> void:
+	if $SongPlayer.playing:
+		_stop_song()
+	else:
+		$SongPlayer.play()
+		$Margin/VBox/Footer/SongButton.text = "Stop the Song"
+		emit_signal("song_state_changed", true)
+
+
+func _on_song_finished() -> void:
+	_stop_song()
+
+
+func _stop_song() -> void:
+	$SongPlayer.stop()
+	$Margin/VBox/Footer/SongButton.text = "Play the Planet Song"
+	emit_signal("song_state_changed", false)

@@ -15,8 +15,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 margin_left = 20
 margin_top = 16
-margin_right = 20
-margin_bottom = 16
+margin_right = -20
+margin_bottom = -16
 
 [node name="VBox" type="VBoxContainer" parent="Margin"]
 custom_constants/separation = 12
@@ -31,6 +31,9 @@ size_flags_horizontal = 3
 custom_fonts/font = ExtResource( 2 )
 align = 1
 text = "Mercury"
+
+[node name="ListenButton" type="Button" parent="Margin/VBox/TopBar"]
+text = "Listen"
 
 [node name="Scroll" type="ScrollContainer" parent="Margin/VBox"]
 size_flags_vertical = 3
@@ -62,11 +65,14 @@ size_flags_horizontal = 3
 [node name="FactMargin" type="MarginContainer" parent="Margin/VBox/Scroll/Content/FactPanel"]
 margin_left = 14
 margin_top = 10
-margin_right = 14
-margin_bottom = 10
+margin_right = -14
+margin_bottom = -10
 
 [node name="Fact" type="Label" parent="Margin/VBox/Scroll/Content/FactPanel/FactMargin"]
 custom_fonts/font = ExtResource( 4 )
 custom_colors/font_color = Color( 0.95, 0.85, 0.5, 1 )
 autowrap = true
 text = "Did you know?"
+
+[node name="Narrator" type="AudioStreamPlayer" parent="."]
+bus = "Music"

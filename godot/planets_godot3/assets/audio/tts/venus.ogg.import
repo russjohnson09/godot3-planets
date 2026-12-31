@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/venus.ogg-e6988f1e1b393ba2aab403c8b4a39dbd.oggstr"
+
+[deps]
+
+source_file="res://assets/audio/tts/venus.ogg"
+dest_files=[ "res://.import/venus.ogg-e6988f1e1b393ba2aab403c8b4a39dbd.oggstr" ]
+
+[params]
+
+loop=false
+loop_offset=0
