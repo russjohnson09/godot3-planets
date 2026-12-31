@@ -1,0 +1,158 @@
+name: Export all presets
+
+# Reusable export job, called by build.yml (PR verification) and
+# release.yml (main merges). Builds every committed preset (Android
+# and Linux x86_64) and uploads the outputs as the "exports"
+# artifact. Pure GDScript project - no native libs to stage.
+#
+# release_date input: stamped into res://release_date.txt before
+# export so the in-game footer shows the release date. Callers leave
+# it "dev" for non-release builds.
+
+on:
+  workflow_call:
+    inputs:
+      release_date:
+        description: "Date stamped into the in-game footer (YYYY-MM-DD), or 'dev'"
+        required: false
+        default: "dev"
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "3.6.3"
+  GODOT_DL: "https://github.com/godotengine/godot/releases/download/3.6.3-stable"
+
+jobs:
+  exports:
+    name: Export all presets
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install xvfb
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb
+
+      - name: Cache Godot toolchain
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/godot-ci
+            ~/.local/share/godot/templates
+          key: godot-${{ env.GODOT_VERSION }}-${{ runner.os }}
+
+      - name: Install Godot editor
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.local/share/godot-ci ~/.local/bin
+          if [ ! -x ~/.local/share/godot-ci/godot ]; then
+            curl -fSL -o /tmp/godot.zip "$GODOT_DL/Godot_v${GODOT_VERSION}-stable_x11.64.zip"
+            unzip -o /tmp/godot.zip -d /tmp/godot
+            mv "/tmp/godot/Godot_v${GODOT_VERSION}-stable_x11.64" ~/.local/share/godot-ci/godot
+            chmod +x ~/.local/share/godot-ci/godot
+          fi
+          ln -sf ~/.local/share/godot-ci/godot ~/.local/bin/godot
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          godot --version
+
+      - name: Install export templates
+        run: |
+          set -euo pipefail
+          dir="$HOME/.local/share/godot/templates/${GODOT_VERSION}.stable"
+          if [ ! -f "$dir/version.txt" ]; then
+            curl -fSL -o /tmp/templates.tpz "$GODOT_DL/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+            mkdir -p "$HOME/.local/share/godot/templates"
+            unzip -o /tmp/templates.tpz -d "$HOME/.local/share/godot/templates"
+            mv "$HOME/.local/share/godot/templates/templates" "$dir"
+          fi
+          ls "$dir"
+
+      # The runner has the Android SDK at $ANDROID_SDK_ROOT plus a
+      # JDK, but Godot 3 only reads SDK + debug keystore paths from
+      # editor settings. Generate a throwaway debug keystore.
+      - name: Configure Android SDK + debug keystore
+        run: |
+          set -euo pipefail
+          cfg="$HOME/.config/godot/editor_settings-3.tres"
+          if [ ! -f "$cfg" ]; then
+            mkdir -p "$(dirname "$cfg")"
+            printf '[gd_resource type="EditorSettings" format=2]\n\n[resource]\n' > "$cfg"
+          fi
+          mkdir -p "$HOME/.android"
+          keytool -genkeypair -keystore "$HOME/.android/debug.keystore" \
+            -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10950 \
+            -storepass android -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US"
+          printf 'export/android/android_sdk_path = "%s"\n' "$ANDROID_SDK_ROOT" >> "$cfg"
+          printf 'export/android/java_sdk_path = "%s"\n' "$JAVA_HOME" >> "$cfg"
+          printf 'export/android/debug_keystore = "%s"\n' "$HOME/.android/debug.keystore" >> "$cfg"
+          printf 'export/android/debug_user = "androiddebugkey"\n' >> "$cfg"
+          printf 'export/android/debug_password = "android"\n' >> "$cfg"
+
+      # CI always runs the release export and needs the real signing
+      # key: ANDROID_KEYSTORE_BASE64 / ANDROID_KEY_ALIAS /
+      # ANDROID_KEY_PASSWORD repo secrets -> keystores/release.keystore
+      # + injected preset credentials. Missing secrets fail loudly.
+      - name: Configure release signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ANDROID_KEYSTORE_BASE64:-}" ] || \
+             [ -z "${ANDROID_KEY_ALIAS:-}" ] || \
+             [ -z "${ANDROID_KEY_PASSWORD:-}" ]; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 / ANDROID_KEY_ALIAS / ANDROID_KEY_PASSWORD secrets are not set - the release export needs the real signing key (see docs/technical/deploy_targets/android/ANDROID.MD)"
+            exit 1
+          fi
+          mkdir -p keystores
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > keystores/release.keystore
+          cd godot/planets_godot3
+          sed -i \
+            's|^keystore/release=""|keystore/release="../../keystores/release.keystore"|;
+             s|^keystore/release_user=""|keystore/release_user="'"$ANDROID_KEY_ALIAS"'"|;
+             s|^keystore/release_password=""|keystore/release_password="'"$ANDROID_KEY_PASSWORD"'"|' \
+            export_presets.cfg
+
+      # version.txt is the single version source of truth: sync the
+      # Android version/name from it (keeps git tag, APK version and
+      # in-game footer identical), then stamp the footer's release
+      # date ("dev" for PR builds).
+      - name: Sync version + stamp release date
+        run: |
+          set -euo pipefail
+          cd godot/planets_godot3
+          version="$(tr -d '[:space:]' < version.txt)"
+          sed -i 's|^version/name=".*"|version/name="'"$version"'"|' export_presets.cfg
+          echo "${{ inputs.release_date }}" > release_date.txt
+
+      # .import/ isn't committed; the 3.x editor ignores -q and never
+      # exits on its own, so timeout kills it (exit 124 is OK).
+      - name: Import project assets
+        run: |
+          cd godot/planets_godot3
+          xvfb-run -a timeout -k 10 120 godot -e --no-window --path . || [ $? -eq 124 ]
+          [ -n "$(ls -A .import)" ]
+
+      - name: Export all presets
+        run: |
+          set -euo pipefail
+          cd godot/planets_godot3
+          mkdir -p dist
+          xvfb-run -a godot --no-window --path . \
+            --export "Android" dist/planet-learner.apk
+          xvfb-run -a godot --no-window --path . \
+            --export "Linux x86_64" dist/planet-learner-linux-x86_64
+
+      - name: Upload exported artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: exports
+          path: godot/planets_godot3/dist/
+          if-no-files-found: error
