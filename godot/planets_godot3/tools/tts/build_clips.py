@@ -38,7 +38,18 @@ KOKORO_MODEL = os.environ.get(
     "KOKORO_MODEL", str(HERE / "kokoro-v1.0.onnx"))
 KOKORO_VOICES = os.environ.get(
     "KOKORO_VOICES", str(HERE / "voices-v1.0.bin"))
-KOKORO_VOICE = os.environ.get("KOKORO_VOICE", "af_heart")
+KOKORO_VOICE = os.environ.get("KOKORO_VOICE", "jf_nezumi")
+
+# Optional post-FX on the rendered wav, applied in the ffmpeg stage
+# (TTS_FX=name selects, "none" disables).
+FX_CHAINS = {
+    # Telephone line: 300-3400Hz band-pass, 8kHz, gentle compand.
+    "phone_soft": (
+        "highpass=f=300,lowpass=f=3400,aresample=8000,"
+        "compand=attacks=0.5:decays=1:"
+        "points=-80/-80|-50/-30|-25/-18|0/-8:soft-knee=12"),
+}
+TTS_FX = os.environ.get("TTS_FX", "phone_soft")
 
 
 def detect_engine():
@@ -130,9 +141,11 @@ def main():
         wav = OUT_DIR / f"{planet['id']}.wav"
         ogg = OUT_DIR / f"{planet['id']}.ogg"
         synthesize(text, wav)
-        subprocess.run(
-            ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav),
-             "-c:a", "libvorbis", "-q:a", "4", str(ogg)], check=True)
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav)]
+        if TTS_FX and TTS_FX != "none":
+            cmd += ["-af", FX_CHAINS[TTS_FX]]
+        cmd += ["-c:a", "libvorbis", "-q:a", "4", str(ogg)]
+        subprocess.run(cmd, check=True)
         wav.unlink()
         print(f"wrote {ogg.relative_to(GODOT_DIR)}: {text[:60]}...")
 

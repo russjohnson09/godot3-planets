@@ -125,8 +125,9 @@ tap/long-press instead.
       (asked after comparing piper voices). Kokoro-82M (Apache-2.0)
       wired into build_clips.py as TTS_ENGINE=kokoro (54 voices,
       KOKORO_VOICE, default af_heart); Dockerfile.tts carries both
-      engines. PENDING USER PICK: listen to the clips and choose
-      piper vs kokoro + voice before committing regen output.
+      engines. DECIDED: kokoro, voice jf_nezumi (Japanese F) with a
+      soft phone-line FX chain (TTS_FX=phone_soft) - picked from
+      tools/tts/samples/ A/B clips.
 - [ ] Alternative if clips need dynamic text later: godot-tts
       GDNative plugin (MIT) wrapping platform TTS
 

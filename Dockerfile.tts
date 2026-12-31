@@ -68,7 +68,8 @@ ENV GODOT3=/usr/local/bin/godot \
     TTS_VOICE=/opt/voices/${TTS_VOICE}.onnx \
     KOKORO_MODEL=/opt/voices/kokoro-v1.0.onnx \
     KOKORO_VOICES=/opt/voices/voices-v1.0.bin \
-    KOKORO_VOICE=af_heart
+    KOKORO_VOICE=jf_nezumi \
+    TTS_FX=phone_soft
 
 WORKDIR /work
 ENTRYPOINT ["sh", "/work/tools/tts/generate.sh"]

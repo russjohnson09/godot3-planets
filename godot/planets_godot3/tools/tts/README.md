@@ -11,8 +11,10 @@ are present, piper otherwise:
 
 - `kokoro` - [Kokoro-82M](https://github.com/hexgrad/kokoro)
   (Apache-2.0) via the `kokoro-onnx` python package. 54 voices
-  across dialects (`KOKORO_VOICE`, default `af_heart`; `af_*`/`am_*`
+  across dialects (`KOKORO_VOICE`, default `jf_nezumi`; `af_*`/`am_*`
   US, `bf_*`/`bm_*` UK, plus es/fr/hi/it/ja/pt/zh), ~340MB model.
+  `TTS_FX=phone_soft` applies a telephone-line ffmpeg chain
+  (band-pass + 8kHz + gentle compand; `none` disables).
 - `piper` - [Piper](https://github.com/rhasspy/piper) (MIT),
   voice `en_US-lessac-medium` (TTS_VOICE swaps models). ~63MB model,
   RTF ~0.05.
