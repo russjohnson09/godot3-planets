@@ -192,3 +192,13 @@ Long-running or streamed command output (CI watches like
 under `logs/` at the repo root so the user can tail it in their
 editor while it runs. `logs/` is gitignored - it exists for
 visibility only; never commit its contents.
+
+## TODO.md
+
+- When a TODO item is added, record the original user prompt
+  verbatim alongside the item - the "why" is lost otherwise.
+- Commit the TODO.md change immediately, as its own commit (or
+  with the commit that spawns the work) - the item must survive
+  even if the work never does.
+- Clear the item (and its recorded prompt) out when the work is
+  complete - TODO.md tracks open work only, not history.
