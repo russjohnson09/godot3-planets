@@ -155,7 +155,40 @@ fine. Record provenance for any new third-party asset under
 - `.github/workflows/export-all.yml` is the reusable export job
   shared by `build.yml` (PRs) and `release.yml` (main).
 
+## Branching
+
+`main` is the default branch and must not be committed or pushed to
+directly - all work goes through feature branches and PRs, with
+**squash merges only** into `main`. If the working tree is on
+`main`, check out a new branch before committing; if it is already
+on a feature branch, keep using it rather than creating a new one.
+Commit and push often - just never directly on `main`.
+
 ## Commits
 
 - Commit subject line: 60-70 chars, imperative.
 - Wrap commit message body lines at 80 chars.
+- Do not commit generated artifacts (`.import/`,
+  `screenshots/local/`, `tools/lyric-timing/.venv/`).
+- `export_presets.cfg` is committed - its `keystore/*` fields must
+  stay empty; never commit Android signing credentials.
+
+Commits made by Devin must use a per-commit identity so they are
+distinguishable from the human maintainer's commits. Do **not** set
+`user.name`/`user.email` in git config (global or local). Instead
+pass the identity on the commit command itself:
+
+```bash
+git -c user.name="Devin" -c user.email="devin@cognition.ai" commit ...
+```
+
+Keep the `Co-Authored-By: Devin` trailer in the commit message as
+an additional marker.
+
+## Logs
+
+Long-running or streamed command output (CI watches like
+`gh run watch`, builds, test suites) should be redirected to a file
+under `logs/` at the repo root so the user can tail it in their
+editor while it runs. `logs/` is gitignored - it exists for
+visibility only; never commit its contents.

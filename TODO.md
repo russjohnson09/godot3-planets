@@ -117,12 +117,22 @@ English coverage is incomplete (only Uranus).
 - [ ] capture_screenshots.gd should exercise the new SongButton
       state (shot of the list while the song plays) - optional
 
-## Layout bugs FOUND by the screenshots (unfixed, confirmed at real canvas)
+## Layout bugs found by the screenshots - FIXED
 
-- planet_detail: fact values clipped at the right edge - the Content
-  VBox is wider than the 1080px viewport
-  (screenshots/local/phone/03-planet-detail.png)
-- planet_list TopBar: "Take the Quiz" button clipped at the right
-  edge (screenshots/local/phone/02-planet-list.png)
-- version footer ("v1.0...") clipped at the bottom-right corner on
-  both screens
+Root cause: every screen's inner MarginContainer used positive
+margin_right/margin_bottom - but Godot margins are edge OFFSETS,
+so +20/+16 EXPANDED each container 20px/16px past the right/bottom
+screen edge (probe: Menu/Margin rect (20,16,540,960) on a 540x960
+viewport). Fixed by negating right/bottom margins in menu,
+planet_list, planet_detail (+ its inner 14/10 panel), quiz,
+planet_row.
+
+- [x] Regression test: `_on_screen` walks the tree asserting every
+      Control's global rect stays inside the viewport (skips
+      ScrollContainer subtrees) - FAILED before the fix, passes now.
+      `_margins_fit` (child-inside-container check) kept too.
+- [x] Capture shot 02-menu-song.png now seeks to 52s -> the
+      LONGEST lyric line ("Then Venus, then the Earth we're living
+      on") as the worst-case for lyric overflow
+- [x] Verified visually: longest lyric + all fact values + footer
+      fully inside the canvas

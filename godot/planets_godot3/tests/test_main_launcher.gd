@@ -21,6 +21,44 @@ func _check(cond: bool, label: String) -> void:
 		print("FAIL - ", label)
 
 
+## Every child of a MarginContainer must stay inside that
+## container's bounds.
+func _margins_fit(node) -> bool:
+	var ok = true
+	for child in node.get_children():
+		if not _margins_fit(child):
+			ok = false
+	if node is MarginContainer:
+		var bounds = Rect2(Vector2(), node.get_rect().size)
+		for child in node.get_children():
+			if not bounds.encloses(child.get_rect()):
+				ok = false
+	return ok
+
+
+## Every Control's GLOBAL rect must stay inside the viewport.
+## Godot margins are edge OFFSETS relative to anchors: positive
+## margin_left/top inset correctly, but positive margin_right/
+## margin_bottom EXPAND the container's right/bottom edges past
+## the screen - which is what pushed lyric lines, the version
+## footer, the quiz button and the detail fact values off screen.
+## ScrollContainer subtrees are skipped: their children
+## legitimately extend past the scroll's visible rect (clipped).
+func _on_screen(node, vp) -> bool:
+	var ok = true
+	if node is Control:
+		var r = node.get_global_rect()
+		if r.position.x < -0.5 or r.position.y < -0.5 \
+				or r.end.x > vp.x + 0.5 or r.end.y > vp.y + 0.5:
+			ok = false
+	for child in node.get_children():
+		if child is ScrollContainer:
+			continue
+		if not _on_screen(child, vp):
+			ok = false
+	return ok
+
+
 func _run() -> void:
 	var packed = load("res://main.tscn")
 	_check(packed != null, "main.tscn loads")
@@ -35,6 +73,11 @@ func _run() -> void:
 
 	_check(main.current_screen_name() == "Menu",
 		"starts on Menu (got %s)" % main.current_screen_name())
+	var menu_screen = main.get_node_or_null("Margin/ScreenHost/Menu")
+	_check(menu_screen != null and _margins_fit(menu_screen),
+		"menu content fits inside its margin containers")
+	_check(_on_screen(main, root.get_visible_rect().size),
+		"all controls stay inside the viewport")
 	var music = main.get_node_or_null("Music")
 	_check(music != null and music.stream != null,
 		"background music player has a stream")
@@ -56,7 +99,6 @@ func _run() -> void:
 		_check(music != null and not music.stream_paused,
 			"background music resumes")
 
-	var menu_screen = main.get_node_or_null("Margin/ScreenHost/Menu")
 	var line_current = main.get_node_or_null(
 		"Margin/ScreenHost/Menu/Margin/VBox/Lyrics/LineCurrent")
 	var line_next = main.get_node_or_null(
@@ -85,6 +127,9 @@ func _run() -> void:
 		yield(self, "idle_frame")
 	_check(main.current_screen_name() == "PlanetList",
 		"planet list shown")
+	_check(_margins_fit(
+		main.get_node("Margin/ScreenHost/PlanetList")),
+		"planet list content fits inside its margin containers")
 	var rows = main.get_node_or_null(
 		"Margin/ScreenHost/PlanetList/Margin/VBox/Scroll/Rows"
 	)
@@ -96,6 +141,9 @@ func _run() -> void:
 		yield(self, "idle_frame")
 	_check(main.current_screen_name() == "PlanetDetail",
 		"detail screen shown")
+	_check(_margins_fit(
+		main.get_node("Margin/ScreenHost/PlanetDetail")),
+		"detail content fits inside its margin containers")
 	var title = main.get_node_or_null(
 		"Margin/ScreenHost/PlanetDetail/Margin/VBox/TopBar/Title"
 	)
@@ -111,6 +159,8 @@ func _run() -> void:
 	for i in range(3):
 		yield(self, "idle_frame")
 	_check(main.current_screen_name() == "Quiz", "quiz screen shown")
+	_check(_margins_fit(main.get_node("Margin/ScreenHost/Quiz")),
+		"quiz content fits inside its margin containers")
 	var question = main.get_node_or_null(
 		"Margin/ScreenHost/Quiz/Margin/VBox/Question"
 	)

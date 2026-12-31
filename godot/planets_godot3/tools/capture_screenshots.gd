@@ -16,9 +16,9 @@ extends Node
 ## Screens captured, in order (fixed quiz seed, no network):
 ##   01-menu.png           -- the menu home screen: title + the
 ##                            play-song button + "up next" lyric
-##   02-menu-song.png      -- the song playing: current lyric line
-##                            large, next line dimmed (driven at a
-##                            fixed mid-song time)
+##   02-menu-song.png      -- the song playing: the LONGEST lyric
+##                            line large, next line dimmed (player
+##                            seeked to 52s)
 ##   03-planet-list.png    -- the dormant planet list, all eight rows
 ##   04-planet-detail.png  -- Saturn's detail screen: disc, fact
 ##                            list, description, did-you-know panel
@@ -187,11 +187,12 @@ func _run() -> void:
 
 	# 02: the song playing with karaoke lyrics. Playback position
 	# does not advance under the Dummy audio driver, so seek the
-	# player itself to a mid-song timestamp (50s = "Mercury's
-	# closest to the sun") and let _process drive the labels.
+	# player itself to a mid-song timestamp (52s = "Then Venus,
+	# then the Earth we're living on" - the longest line, the
+	# worst case for the lyric labels) and let _process drive them.
 	var menu = main.get_node("Margin/ScreenHost/Menu")
 	menu.get_node("Margin/VBox/SongButton").emit_signal("pressed")
-	menu.get_node("SongPlayer").seek(50.0)
+	menu.get_node("SongPlayer").seek(52.0)
 	yield(_settle(), "completed")
 	_capture("02-menu-song.png")
 
