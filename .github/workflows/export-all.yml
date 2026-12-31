@@ -8,6 +8,9 @@ name: Export all presets
 # release_date input: stamped into res://release_date.txt before
 # export so the in-game footer shows the release date. Callers leave
 # it "dev" for non-release builds.
+# version input: stamped into res://version.txt + the Android
+# version/name+code (release.yml passes the tag-derived auto-bump);
+# empty = "dev" for non-release builds.
 
 on:
   workflow_call:
@@ -16,6 +19,11 @@ on:
         description: "Date stamped into the in-game footer (YYYY-MM-DD), or 'dev'"
         required: false
         default: "dev"
+        type: string
+      version:
+        description: "Version override (release auto-bump); empty = 'dev'"
+        required: false
+        default: ""
         type: string
 
 permissions:
@@ -120,17 +128,29 @@ jobs:
              s|^keystore/release_password=""|keystore/release_password="'"$ANDROID_KEY_PASSWORD"'"|' \
             export_presets.cfg
 
-      # version.txt is the single version source of truth: sync the
-      # Android version/name from it (keeps git tag, APK version and
-      # in-game footer identical), then stamp the footer's release
-      # date ("dev" for PR builds).
+      # version.txt + release_date.txt are generated here (never
+      # committed): the git tag is the version's source of truth,
+      # and stamping both keeps tag, APK version/name and the
+      # in-game footer identical. Local runs show "dev".
       - name: Sync version + stamp release date
         run: |
           set -euo pipefail
           cd godot/planets_godot3
-          version="$(tr -d '[:space:]' < version.txt)"
-          sed -i 's|^version/name=".*"|version/name="'"$version"'"|' export_presets.cfg
+          version="${{ inputs.version }}"
+          if [ -z "$version" ]; then
+            version="dev"
+          fi
+          echo "$version" > version.txt
           echo "${{ inputs.release_date }}" > release_date.txt
+          sed -i 's|^version/name=".*"|version/name="'"$version"'"|' export_presets.cfg
+          # version/code must increase release-over-release or
+          # Android refuses update installs. semver -> M*10000+m*100+p.
+          code=1
+          if echo "$version" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            IFS=. read -r major minor patch <<< "$version"
+            code=$((major * 10000 + minor * 100 + patch))
+          fi
+          sed -i 's|^version/code=.*|version/code='"$code"'|' export_presets.cfg
 
       # .import/ isn't committed; the 3.x editor ignores -q and never
       # exits on its own, so timeout kills it (exit 124 is OK).

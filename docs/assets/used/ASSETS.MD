@@ -33,3 +33,8 @@ for details.
   (Apache-2.0) via `kokoro-onnx` (MIT), voice `jf_nezumi` +
   `phone_soft` ffmpeg FX (KOKORO_VOICE/TTS_FX). Generated audio
   carries no additional license terms.
+- Voice credit: `jf_nezumi` is trained on the Koniwa `tnc` reading
+  of "nezuminoyomeiri" (The Mouse's Wedding), CC BY 3.0 per the
+  Kokoro model card - credit: Koniwa project
+  (github.com/koniwa/koniwa). If KOKORO_VOICE changes, check the
+  CC BY column in Kokoro's VOICES.md for that voice.

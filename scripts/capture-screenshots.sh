@@ -22,6 +22,13 @@
 set -eu
 cd "$(dirname "$0")/../godot/planets_godot3"
 
+# Fixed footer stamps for captures: version.txt/release_date.txt
+# are generated at export time (untracked, "dev" locally), so without
+# these the baseline diff breaks whenever a real build's stamps leak
+# into a capture - or renders a different string per machine.
+echo "1.0.0" > version.txt
+echo "2027-01-01" > release_date.txt
+
 LOCAL=0
 if [ "${1:-}" = "--local" ]; then
     LOCAL=1

@@ -21,10 +21,17 @@ Godot 3.6 (GLES2) project.
     `fact_row` scenes.
   - `quiz/` - `quiz` scene + `questions.gd` question bank.
   - `tests/` - headless `test_*.gd` scripts (see below).
-  - `version.txt` - single version source of truth; `release.yml`
-    tags `v<version>` on merge to main and syncs the Android
-    `version/name` from it. `release_date.txt` stays `dev` in the
-    repo; the release export stamps it with the release date.
+  - `version.txt`/`release_date.txt` - **generated at export time,
+    never committed** (gitignored). Git tags are the version source
+    of truth: `release.yml` on merge to main takes the latest remote
+    `v*` tag, bumps the patch, exports all presets and publishes a
+    tagged GitHub release (every merge releases; real failures still
+    fail). `export-all.yml` stamps both files plus the Android
+    `version/name`+`version/code` so tag, APK and the in-game
+    footer agree. Local runs show `dev`; screenshot captures stamp
+    fixed values (`v1.0.0 2027-01-01`) so baselines stay
+    deterministic. To raise the floor (e.g. a `1.1.0` milestone)
+    push a `v*` tag by hand.
 
 ### Screens, not scene changes
 

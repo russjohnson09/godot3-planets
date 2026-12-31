@@ -1,11 +1,14 @@
 extends Reference
-## App version footer text ("v1.0.0" or "v1.0.0 (2026-01-01)"),
-## shared by every screen that shows it. version.txt is the single
-## source of truth; release_date.txt stays "dev" until a release
-## export stamps it.
+## App version footer text ("v1.0.0 (2026-01-01)" on releases,
+## "dev" on local builds), shared by every screen that shows it.
+## Git tags are the version source of truth: the release export
+## stamps version.txt/release_date.txt (both generated, never
+## committed) so tag, APK version/name and this footer agree.
 
 static func text() -> String:
 	var version = _read_text_file("res://version.txt", "dev")
+	if version == "dev":
+		return "dev"
 	var release_date = _read_text_file("res://release_date.txt", "dev")
 	if release_date == "dev":
 		return "v%s" % version
