@@ -5,6 +5,7 @@ extends Control
 signal planet_selected(index)
 signal quiz_requested
 signal song_state_changed(playing)
+signal back_requested
 
 const Planets = preload("res://data/planets.gd")
 const PlanetRow = preload("res://planets/planet_row.tscn")
@@ -19,6 +20,7 @@ func _ready() -> void:
 		row.connect("pressed", self, "_on_row_pressed", [i])
 		rows.add_child(row)
 	$Margin/VBox/TopBar/QuizButton.connect("pressed", self, "_on_quiz_pressed")
+	$Margin/VBox/TopBar/BackButton.connect("pressed", self, "_on_back_pressed")
 	$Margin/VBox/Footer/SongButton.connect("pressed", self, "_on_song_pressed")
 	$SongPlayer.connect("finished", self, "_on_song_finished")
 	$Margin/VBox/Footer/Version.text = Version.text()
@@ -30,6 +32,10 @@ func _on_row_pressed(index: int) -> void:
 
 func _on_quiz_pressed() -> void:
 	emit_signal("quiz_requested")
+
+
+func _on_back_pressed() -> void:
+	emit_signal("back_requested")
 
 
 func _on_song_pressed() -> void:

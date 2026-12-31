@@ -38,3 +38,52 @@ static func next_line_index(lines: Array, pos: float) -> int:
 		if lines[i].get("start", 0.0) > pos:
 			return i
 	return lines.size()
+
+
+## Celestial bodies the lyrics can name, mapped to the texture id
+## (assets/planets/<id>.png). Keys are the cleaned sung words -
+## _clean strips punctuation and possessives ("Mercury's" ->
+## "mercury"), which is why every chorus line hits "sun".
+const BODY_WORDS = {
+	"sun": "sun",
+	"mercury": "mercury",
+	"venus": "venus",
+	"earth": "earth",
+	"mars": "mars",
+	"jupiter": "jupiter",
+	"saturn": "saturn",
+	"uranus": "uranus",
+	"neptune": "neptune",
+	"pluto": "pluto",
+}
+
+
+## Id of the body most recently NAMED at `pos` seconds (sticky
+## across lines: the last-named body stays up until the next is
+## sung). "" before any body word / when lines is empty.
+static func body_at(lines: Array, pos: float) -> String:
+	var body = ""
+	var body_start = -1.0
+	for line in lines:
+		if line.get("start", 0.0) > pos:
+			break
+		for word in line.get("words", []):
+			var key = _clean(word.get("w", ""))
+			if BODY_WORDS.has(key) \
+					and word.get("start", 0.0) <= pos \
+					and word.get("start", 0.0) > body_start:
+				body_start = word.get("start", 0.0)
+				body = BODY_WORDS[key]
+	return body
+
+
+## Normalize a sung word for BODY_WORDS lookup: drop everything
+## from the first apostrophe on ("Mercury's" -> "mercury",
+## "we're" -> "we"), then keep a-z only.
+static func _clean(word: String) -> String:
+	var out = ""
+	for i in range(word.split("'")[0].length()):
+		var c = word[i].to_lower()
+		if c >= "a" and c <= "z":
+			out += c
+	return out

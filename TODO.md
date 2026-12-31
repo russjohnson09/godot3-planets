@@ -73,6 +73,29 @@ Goal: per-line (ideally per-word) timings for karaoke-style display.
 - [x] docs: tools/lyric-timing/README.md written (models, how they
       work, links)
 
+## 2c. Space-theme look & feel - DONE
+
+Original prompt: "look for a some better fonts and a background
+that is spacey. Also for the song display the sun and planets as
+they are mentioned. Look up free to use assets for this as well."
+
+- [x] Orbitron (SIL OFL 1.1) for the Menu title + current lyric
+      line (fonts/orbitron_bold_40.tres); Lato stays for body text
+- [x] Space backdrop: generated assets/backgrounds/space.png
+      (1080x2400 starfield + faint nebula washes, Pillow pipeline) -
+      TextureRect behind Margin in main.tscn covers every screen.
+      CC0 alternatives researched (OpenGameArt Screaming Brain
+      pack, Rawdanitsu starfields, NASA imagery) - generated keeps
+      it deterministic + style-consistent
+- [x] Karaoke body display: Lyrics.body_at() maps sung body words
+      (possessives stripped) to textures; menu shows the last-named
+      body (sticky, swaps mid-line), sun at idle; sun.png +
+      pluto.png generated in the Pillow pipeline
+- [x] Menu -> planet list -> menu navigation buttons
+- [x] Song loop bug FIXED: .import sidecars had loop=false but the
+      cached .oggstr was stale (Godot reimports on source-hash, not
+      sidecar edits - documented in AGENTS.md)
+
 ## 2b. Animated planet sprite sheets - research + integrate
 
 Original prompt: "if you can find any animated sprite sheets for
@@ -85,21 +108,26 @@ list rows / detail disc / karaoke planet display. Pick a pack whose
 style matches the generated discs, or generate rotation frames in
 the Pillow pipeline. NC-compatible licenses only (CC0/CC-BY fine).
 
-## 3. Narration about the planets - ready to integrate, needs scope pick
+## 3. Narration about the planets - ASSETS ACQUIRED, needs scope pick
 
-Best find: LibriVox "Stories of Starland" by Mary Proctor
+Original prompt: "If you can find any narration about the planets
+that is free to use that would be good to have as well."
+
+LibriVox "Stories of Starland" by Mary Proctor
 (archive.org/details/storiesofstarland_1808_librivox) - written FOR
-children, public domain recordings. Ogg Vorbis per chapter:
+children, public domain recordings. Downloaded as ogg Vorbis into
+`assets/audio/narration/` (loop=false sidecars, ~25 MB total):
 
-- ch02 "The Family of Giant Sun" (11:28, 6.1 MB) - planets overview
-- ch04 "The Planet Mars and the Baby Planets" (11:11, 6.2 MB)
-- ch05 "The Story of Jupiter and His Moons" (14:14, 8.2 MB)
-- ch06 "The Giant Planets" (8:47, 4.8 MB)
+- starland_02 "The Family of Giant Sun" (11:28) - planets overview
+- starland_04 "The Planet Mars and the Baby Planets" (11:11)
+- starland_05 "The Story of Jupiter and His Moons" (14:14)
+- starland_06 "The Giant Planets" - Saturn/Uranus/Neptune (8:47)
 
 Not 1:1 per planet - pick: one overview clip on the list screen, or
 rework detail screens to play the matching chapter where coverage
-exists. Wikimedia Spoken Wikipedia (CC BY-SA) is the alternative but
-English coverage is incomplete (only Uranus).
+exists (Mercury/Venus/Earth have no dedicated chapter). Wikimedia
+Spoken Wikipedia (CC BY-SA) is the alternative but English coverage
+is incomplete (only Uranus).
 
 ## 4. Screenshot pipeline (ported from godot3-solitaire) - DONE locally
 

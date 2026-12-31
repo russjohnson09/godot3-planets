@@ -4,10 +4,8 @@ extends Control
 ## navigation between them: ui_cancel (Esc on desktop, Back on
 ## Android) pops to the menu; at the menu it quits.
 ##
-## The menu is the home screen; the planet list / detail / quiz
-## screens are preserved for later use and are only reachable
-## through show_list()/show_detail()/show_quiz() calls (nothing
-## links to them yet).
+## The menu is the home screen: "See the Planets" opens the list,
+## the list links to detail and the quiz, and "< Menu" returns.
 
 ## Screen-size previews (dev, desktop): set PLANETS_WINDOW to a named
 ## preset or a literal "WxH" before launch -
@@ -55,6 +53,7 @@ func _ready() -> void:
 func show_menu() -> void:
 	var screen = Menu.instance()
 	screen.connect("song_state_changed", self, "_on_song_state_changed")
+	screen.connect("planets_requested", self, "show_list")
 	_swap(screen)
 
 
@@ -63,6 +62,7 @@ func show_list() -> void:
 	screen.connect("planet_selected", self, "_on_planet_selected")
 	screen.connect("quiz_requested", self, "show_quiz")
 	screen.connect("song_state_changed", self, "_on_song_state_changed")
+	screen.connect("back_requested", self, "show_menu")
 	_swap(screen)
 
 

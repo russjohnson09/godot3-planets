@@ -185,14 +185,15 @@ func _run() -> void:
 	# 01: the menu - main._ready() calls show_menu().
 	_capture("01-menu.png")
 
-	# 02: the song playing with karaoke lyrics. Playback position
-	# does not advance under the Dummy audio driver, so seek the
-	# player itself to a mid-song timestamp (52s = "Then Venus,
-	# then the Earth we're living on" - the longest line, the
-	# worst case for the lyric labels) and let _process drive them.
+	# 02: the song playing with karaoke lyrics + the named-body
+	# display. Playback position does not advance under the Dummy
+	# audio driver, so seek the player itself to a mid-song
+	# timestamp (53s = "Then Venus, then the Earth we're living on"
+	# - the longest line AND Earth just named, so the Body rect
+	# shows earth.png) and let _process drive the labels.
 	var menu = main.get_node("Margin/ScreenHost/Menu")
 	menu.get_node("Margin/VBox/SongButton").emit_signal("pressed")
-	menu.get_node("SongPlayer").seek(52.0)
+	menu.get_node("SongPlayer").seek(53.0)
 	yield(_settle(), "completed")
 	_capture("02-menu-song.png")
 

@@ -6,6 +6,8 @@ extends SceneTree
 ##   godot3 --path godot/planets_godot3 \
 ##     -s res://tests/test_main_launcher.gd --audio-driver Dummy
 
+const Lyrics = preload("res://data/lyrics.gd")
+
 var failures = 0
 
 
@@ -120,8 +122,55 @@ func _run() -> void:
 		_check(line_current.text == "" and line_next.text == "",
 			"lyrics clear when stopped")
 
-	# The planet list is dormant (nothing links to it yet) but must
-	# stay functional.
+	# Karaoke body display: the last body named in the lyrics is
+	# shown. body_at must strip possessives ("Mercury's" -> mercury)
+	# and swap mid-line ("Then Mars and Jupiter, Saturn, Uranus").
+	if menu_screen != null:
+		var lines = menu_screen._lines
+		_check(Lyrics.body_at(lines, 5.0) == "",
+			"no body before the first sung name")
+		_check(Lyrics.body_at(lines, 10.0) == "sun",
+			"sun shown during the first chorus")
+		_check(Lyrics.body_at(lines, 49.0) == "mercury",
+			"possessive 'Mercury's' maps to mercury")
+		_check(Lyrics.body_at(lines, 53.0) == "earth",
+			"last-named body is sticky across lines")
+		_check(Lyrics.body_at(lines, 57.0) == "saturn",
+			"body swaps mid-line (mars -> ... -> saturn)")
+		_check(Lyrics.body_at(lines, 80.0) == "pluto",
+			"pluto shown for the demotion verse")
+		var body_rect = main.get_node_or_null(
+			"Margin/ScreenHost/Menu/Margin/VBox/Body")
+		menu_screen._update_lyrics(57.0)
+		_check(body_rect != null
+			and body_rect.texture != null
+			and body_rect.texture.resource_path.ends_with("saturn.png"),
+			"menu shows the named body's texture")
+		menu_screen._update_lyrics(-1.0)
+		_check(body_rect != null
+			and body_rect.texture.resource_path.ends_with("sun.png"),
+			"body display resets to the sun when stopped")
+
+	# Menu -> list -> menu round trip through the real buttons.
+	var planets_button = main.get_node_or_null(
+		"Margin/ScreenHost/Menu/Margin/VBox/PlanetsButton")
+	_check(planets_button != null, "menu has a planets button")
+	if planets_button != null:
+		planets_button.emit_signal("pressed")
+		for i in range(3):
+			yield(self, "idle_frame")
+		_check(main.current_screen_name() == "PlanetList",
+			"planets button opens the list")
+	var back_button = main.get_node_or_null(
+		"Margin/ScreenHost/PlanetList/Margin/VBox/TopBar/BackButton")
+	_check(back_button != null, "list has a back-to-menu button")
+	if back_button != null:
+		back_button.emit_signal("pressed")
+		for i in range(3):
+			yield(self, "idle_frame")
+		_check(main.current_screen_name() == "Menu",
+			"back button returns to the menu")
+
 	main.show_list()
 	for i in range(3):
 		yield(self, "idle_frame")
