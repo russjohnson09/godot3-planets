@@ -96,6 +96,26 @@ they are mentioned. Look up free to use assets for this as well."
       cached .oggstr was stale (Godot reimports on source-hash, not
       sidecar edits - documented in AGENTS.md)
 
+## 2d. TTS for planet text - DECIDED: pregenerated clips
+
+Original prompts: "are there any free to use speech synthesis
+tools I could use for reading text aloud on hover over" /
+"either on the phone or pregenerated. pregenerated I feel like
+would be best."
+
+Decision: pre-generate audio clips offline (every app text is
+static - facts, did-you-knows, quiz bank) and bundle oggs; no
+runtime TTS engine. On Android there is no hover - trigger on
+tap/long-press instead.
+
+- [ ] Tooling: Piper (rhasspy/piper, MIT, local ONNX neural TTS)
+      in tools/tts/ - pick a warm kid-friendly voice model
+- [ ] Pregenerate clips: planet names + descriptions + fact rows +
+      did-you-knows (+ quiz questions if scope allows)
+- [ ] Wire playback on tap of the text (detail/list screens)
+- [ ] Alternative if clips need dynamic text later: godot-tts
+      GDNative plugin (MIT) wrapping platform TTS
+
 ## 2b. Animated planet sprite sheets - research + integrate
 
 Original prompt: "if you can find any animated sprite sheets for
