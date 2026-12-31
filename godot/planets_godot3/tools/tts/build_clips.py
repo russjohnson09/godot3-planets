@@ -31,14 +31,30 @@ PIPER = os.environ.get(
 VOICE = os.environ.get(
     "TTS_VOICE", str(HERE / "en_US-lessac-medium.onnx"))
 
-# Engine select: "piper" (binary + onnx voice) or "kokoro"
-# (kokoro-onnx python package + Kokoro-82M model, higher quality).
-ENGINE = os.environ.get("TTS_ENGINE", "piper")
+# Engine select: TTS_ENGINE forces "kokoro" or "piper"; unset it
+# auto-detects - kokoro when its package + model files exist,
+# piper otherwise (the lightest setup that works wins).
 KOKORO_MODEL = os.environ.get(
     "KOKORO_MODEL", str(HERE / "kokoro-v1.0.onnx"))
 KOKORO_VOICES = os.environ.get(
     "KOKORO_VOICES", str(HERE / "voices-v1.0.bin"))
 KOKORO_VOICE = os.environ.get("KOKORO_VOICE", "af_heart")
+
+
+def detect_engine():
+    forced = os.environ.get("TTS_ENGINE")
+    if forced:
+        return forced
+    try:
+        import kokoro_onnx  # noqa: F401
+        if Path(KOKORO_MODEL).is_file() and Path(KOKORO_VOICES).is_file():
+            return "kokoro"
+    except ImportError:
+        pass
+    return "piper"
+
+
+ENGINE = detect_engine()
 
 # TTS-only respellings for words the voice mispronounces. Applied to
 # the composed spoken text only - data/planets.gd and the on-screen

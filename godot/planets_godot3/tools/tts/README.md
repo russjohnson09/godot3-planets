@@ -5,14 +5,17 @@ Build-time pipeline that renders each planet's spoken profile to
 streams ("Listen" on `planet_detail`); nothing TTS-related ships or
 runs at runtime.
 
-Two local engines are wired up (env `TTS_ENGINE`):
+Two local engines are wired up. `TTS_ENGINE` forces one; unset,
+build_clips.py auto-detects - kokoro when its package + model files
+are present, piper otherwise:
 
-- `piper` (default) - [Piper](https://github.com/rhasspy/piper) (MIT),
-  voice `en_US-lessac-medium`. ~63MB model, RTF ~0.05.
 - `kokoro` - [Kokoro-82M](https://github.com/hexgrad/kokoro)
-  (Apache-2.0) via the `kokoro-onnx` python package. Higher quality,
-  54 voices (`KOKORO_VOICE`, default `af_heart`), ~340MB model,
-  ~10x slower than piper but still seconds for all 8 planets.
+  (Apache-2.0) via the `kokoro-onnx` python package. 54 voices
+  across dialects (`KOKORO_VOICE`, default `af_heart`; `af_*`/`am_*`
+  US, `bf_*`/`bm_*` UK, plus es/fr/hi/it/ja/pt/zh), ~340MB model.
+- `piper` - [Piper](https://github.com/rhasspy/piper) (MIT),
+  voice `en_US-lessac-medium` (TTS_VOICE swaps models). ~63MB model,
+  RTF ~0.05.
 
 ## Why pregenerated
 
@@ -30,8 +33,8 @@ Two local engines are wired up (env `TTS_ENGINE`):
 headless, piper 2023.11.14-2, kokoro-onnx, ffmpeg):
 
 ```bash
-sh scripts/generate-tts-docker.sh              # piper clips
-docker run --rm -e TTS_ENGINE=kokoro \
+sh scripts/generate-tts-docker.sh             # kokoro clips (default)
+docker run --rm -e TTS_ENGINE=piper \
   -v <repo>/godot/planets_godot3:/work planets-tts
 ```
 
@@ -54,8 +57,8 @@ forces `loop=false` sidecars and rescans.
 
 ```bash
 cd godot/planets_godot3
-sh tools/tts/generate.sh                    # piper
-TTS_ENGINE=kokoro sh tools/tts/generate.sh  # kokoro
+sh tools/tts/generate.sh                    # kokoro (default)
+TTS_ENGINE=piper sh tools/tts/generate.sh   # piper
 ```
 
 ## How it works
